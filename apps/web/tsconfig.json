@@ -3,20 +3,20 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"],
+      "@/*": ["./src/*"],
       "@packages/ui": ["../../packages/ui/src"],
-      "@components": ["./components"],
-      "@components/ui": ["./components/ui"],
-      "@components/common": ["./components/common"],
-      "@components/*": ["./components/*"],
-      "@constants": ["./constants"],
-      "@constants/*": ["./constants/*"],
-      "@assets/*": ["./assets/*"],
-      "@hooks": ["./hooks"],
-      "@utils": ["./utils"],
-      "@stores": ["./stores"],
-      "@types": ["./types"],
-      "@app": ["./app"]
+      "@components": ["./src/components"],
+      "@components/ui": ["./src/components/ui"],
+      "@components/common": ["./src/components/common"],
+      "@components/*": ["./src/components/*"],
+      "@constants": ["./src/constants"],
+      "@constants/*": ["./src/constants/*"],
+      // "@assets/*": ["./src/assets/*"],
+      "@hooks": ["./src/hooks"],
+      "@utils": ["./src/utils"],
+      "@stores": ["./src/stores"],
+      "@types": ["./src/types"],
+      "@app": ["./src/app"]
     },
     "plugins": [
       {

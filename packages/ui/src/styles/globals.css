@@ -30,8 +30,38 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
-    --buttongreen: #5ebf86;
   }
+}
+#modal-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+#modal-root > * {
+  pointer-events: auto;
+}
+
+.overflow-y-auto {
+  scrollbar-width: 0.5px;
+  scrollbar-color: #46b5ff transparent;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+.overflow-x-auto {
+  scrollbar-width: none;
+  scrollbar-color: #46b5ff transparent;
+  scroll-behavior: smooth;
+}
+.overflow-y-auto::-webkit-scrollbar {
+  width: 4px;
+}
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .swiper-pagination-bullet {

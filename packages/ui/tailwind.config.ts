@@ -2,7 +2,13 @@
 import type { Config } from 'tailwindcss'
 
 const config = {
-  content: ['app/**/*.{ts,tsx}', 'components/**/*.{ts,tsx}', '../../packages/ui/src/components/**/*.{ts,tsx}'],
+  content: [
+    './app/**/*.{ts,tsx,js,jsx}',
+    './components/**/*.{ts,tsx,js,jsx}',
+    './src/**/*.{ts,tsx,js,jsx}',
+    '../../packages/ui/src/components/**/*.{ts,tsx,js,jsx}',
+    '../../packages/ui/src/styles/**/*.{ts,tsx,js,jsx}'
+  ],
   theme: {
     extend: {
       fontFamily: {
@@ -11,21 +17,15 @@ const config = {
       },
       colors: {
         btn: {
+          green: '#5ebf86',
           yellow: '#f4a50f',
           paleyellow: '#fff5c9',
           tenderyellow: '#fffc88',
-          green: '#5ebf86',
           red: '#ed888a',
           deactivate: '#909090',
           bordergrey: '#d8d8d8',
           sky: '#46b5ff'
         },
-        background: {
-          DEFAULT: 'hsl(var(--background))',
-          secondary: '#f5f5f5',
-          tertiary: '#f0f0f0'
-        },
-
         skyblue: '#46b5ff',
         paleblue: '#e7f4fc',
         borderblue: '#bce3f8',
@@ -39,6 +39,7 @@ const config = {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+        background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         primary: {
           DEFAULT: 'hsl(var(--primary))',
