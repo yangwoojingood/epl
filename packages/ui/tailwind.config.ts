@@ -20,6 +20,12 @@ const config = {
           bordergrey: '#d8d8d8',
           sky: '#46b5ff'
         },
+        background: {
+          DEFAULT: 'hsl(var(--background))',
+          secondary: '#f5f5f5',
+          tertiary: '#f0f0f0'
+        },
+
         skyblue: '#46b5ff',
         paleblue: '#e7f4fc',
         borderblue: '#bce3f8',
@@ -33,7 +39,6 @@ const config = {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
-        background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         primary: {
           DEFAULT: 'hsl(var(--primary))',
