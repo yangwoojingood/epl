@@ -8,12 +8,21 @@ interface MainButtonProps {
 }
 
 const MainButton = ({ item }: MainButtonProps) => (
-  <Link className={`relative w-full flex flex-col h-full rounded-xl p-3 md:p-4 hover:ring-2 ${item.ringColor} ${item.className} ${item.bgColor}`} href={item.href}>
+  <Link
+    className={`relative w-full flex flex-col h-full rounded-xl p-3 md:p-4 hover:ring-2 ${item.ringColor} ${item.className} ${item.bgColor}`}
+    href={item.href}
+  >
     {item.title.map((text, index) => (
       <span key={index}>{text}</span>
     ))}
     <div className={`absolute ${item.imagePosition} bottom-0 right-0 flex`}>
-      <Image src={item.image} alt={item.id} width={item.imageSize.width} height={item.imageSize.height} className='w-full h-full' />
+      <Image
+        src={item.image}
+        alt={item.id}
+        width={item.imageSize.width}
+        height={item.imageSize.height}
+        className='w-full h-full'
+      />
     </div>
   </Link>
 )
