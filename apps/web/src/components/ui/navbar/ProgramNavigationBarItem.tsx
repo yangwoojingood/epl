@@ -26,7 +26,7 @@ const ProgramNavigationBarItem = ({
         ></div>
       </div>
     ),
-    [pathname, to]
+    [pathname, to, label]
   )
 }
 

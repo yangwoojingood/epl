@@ -1,3 +1,5 @@
+export * from './spinner'
+export * from './auth'
+export * from './main'
+export * from './subject'
 export * from './navbar'
-export * from './input'
-export * from './button'

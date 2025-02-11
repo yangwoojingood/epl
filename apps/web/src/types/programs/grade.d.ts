@@ -16,6 +16,10 @@ interface SubjectType {
   class: string[]
   theme: string[]
   syllabus: string | null
+  isTwoDepth: boolean
+}
+interface SubjectSubType extends SubjectType {
+  subject_id: string
 }
 
-export type { GradeCategoriesType, SubjectType }
+export type { GradeCategoriesType, SubjectType, SubjectSubType }

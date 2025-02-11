@@ -9,7 +9,6 @@ interface LayoutProps {
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
     <div className='h-full w-full flex flex-col'>
-      <ProgramNavigationBar />
       <main className='flex-1 w-full'>{children}</main>
     </div>
   )

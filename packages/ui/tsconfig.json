@@ -1,11 +1,12 @@
 {
-  "extends": "@packages/typescript-config/react-library.json",
+  "extends": "@packages/typescript-config/nextjs.json",
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
       "@packages/ui/*": ["./src/*"],
-      "@packages/lib/*": ["./src/lib/*"],
-    }
+      "@packages/lib/*": ["./src/lib/*"]
+    },
+    "allowJs": true
   },
   "include": ["."],
   "exclude": ["node_modules", "dist"]

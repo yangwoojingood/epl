@@ -1,14 +1,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { LogOutButton } from '@components/common'
+import { LogOutButton } from '@components/ui'
 
 function NavDropDownMenu() {
   return (
     <div className='relative group'>
       <Link
         href='#'
-        className='shrink-0 w-[40px] h-[40px] md:w-[52px] md:h-[52px] flex items-center justify-center'
+        className='shrink-0 w-[40px] h-[40px] md:w-[40px] md:h-[40px] flex items-center justify-center'
       >
         <Image src='/assets/icons/mypage.svg' alt='MyPage' fill />
       </Link>

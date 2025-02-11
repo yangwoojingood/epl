@@ -3,20 +3,46 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
-      "@packages/ui": ["../../packages/ui/src"],
-      "@components": ["./src/components"],
-      "@components/ui": ["./src/components/ui"],
-      "@components/common": ["./src/components/common"],
-      "@components/*": ["./src/components/*"],
-      "@constants": ["./src/constants"],
-      "@constants/*": ["./src/constants/*"],
+      "@/*": [
+        "./src/*"
+      ],
+      "@packages/ui": [
+        "../../packages/ui/src"
+      ],
+      "@components": [
+        "./src/components"
+      ],
+      "@components/ui": [
+        "./src/components/ui"
+      ],
+      "@components/common": [
+        "./src/components/common"
+      ],
+      "@components/*": [
+        "./src/components/*"
+      ],
+      "@constants": [
+        "./src/constants"
+      ],
+      "@constants/*": [
+        "./src/constants/*"
+      ],
       // "@assets/*": ["./src/assets/*"],
-      "@hooks": ["./src/hooks"],
-      "@utils": ["./src/utils"],
-      "@stores": ["./src/stores"],
-      "@types": ["./src/types"],
-      "@app": ["./src/app"]
+      "@hooks": [
+        "./src/hooks"
+      ],
+      "@utils": [
+        "./src/utils"
+      ],
+      "@stores": [
+        "./src/stores"
+      ],
+      "@types": [
+        "./src/types"
+      ],
+      "@app": [
+        "./src/app"
+      ]
     },
     "plugins": [
       {
@@ -25,6 +51,16 @@
     ],
     "isolatedModules": true
   },
-  "include": ["next-env.d.ts", "next.config.mjs", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".vercel/output/types/**/*.ts",
+    "next-env.d.ts",
+    "next.config.mjs",
+    "dist/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }

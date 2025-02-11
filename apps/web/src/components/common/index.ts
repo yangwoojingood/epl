@@ -1,5 +1,3 @@
-export * from './spinner'
-export * from './auth'
-export * from './main'
+export * from './input'
+export * from './button'
 export * from './modal'
-export * from './subject'

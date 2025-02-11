@@ -1,8 +1,11 @@
-import { supabase } from '@/lib/supabase'
 import { GradeCategoriesType, SubjectType } from '@/types/programs/grade'
-import { filterSubject, getDataFromTable, getImageUrl } from '@/utils'
+import { filterSubject } from '@/utils'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'react-toastify'
+
+import { selectDataFromTable } from '@packages/supabase/database/select'
+import { getImageUrl } from '@packages/supabase/storage/getPublicUrl'
+import { createClient } from '@packages/supabase/utils/client'
 
 function useSubjects() {
   const subjectRef = useRef<SubjectType[]>([])
@@ -18,6 +21,7 @@ function useSubjects() {
     },
     [subjectRef]
   )
+
   const handleSearchSubject = useCallback(
     (search: string) => {
       const filtered = subjectRef.current.filter((subject) =>
@@ -31,18 +35,21 @@ function useSubjects() {
   useEffect(() => {
     const fetchSubjects = async () => {
       try {
+        const supabase = createClient()
         setIsLoading(true)
-        const data = await getDataFromTable('subjects')
+        const data = await selectDataFromTable<SubjectType[]>(
+          supabase,
+          'subject_categories'
+        )
         if (data) {
           const subjectsWithImages: SubjectType[] = await Promise.all(
             data.map(async (subject) => ({
               ...subject,
-              imageUrl: await getImageUrl('programs', subject.imgSrc)
+              imageUrl: await getImageUrl(supabase, 'programs', subject.imgSrc)
             }))
           )
           subjectRef.current = subjectsWithImages
           setFilteredSubjects(subjectsWithImages)
-          toast.success('데이터를 불러오는데 성공했습니다.')
         }
       } catch (error) {
         toast.error('데이터를 불러오는데 실패했습니다.')

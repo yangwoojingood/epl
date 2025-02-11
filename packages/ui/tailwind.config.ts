@@ -17,6 +17,8 @@ const config = {
       },
       colors: {
         btn: {
+          purple: '#A594ec',
+          navy: '#4a8adf',
           green: '#5ebf86',
           yellow: '#f4a50f',
           paleyellow: '#fff5c9',
@@ -94,7 +96,7 @@ const config = {
         }
       },
       spacing: {
-        'navbar-height': '6.25rem'
+        'navbar-height': '5rem'
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',

@@ -14,7 +14,7 @@ function useSubjectSearch(handleSearchSubject: (search: string) => void) {
 
   useEffect(() => {
     handleSearchSubject(debouncedSearch)
-  }, [debouncedSearch])
+  }, [debouncedSearch, handleSearchSubject])
   return { search, handleSearch }
 }
 export { useSubjectSearch }
