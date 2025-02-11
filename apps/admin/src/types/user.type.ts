@@ -6,7 +6,7 @@ interface User {
   emailVerified: string
   updatedAt: string
   createdAt: string
-  permission: string[]
+  permissions: string[]
   role: Roles
 }
 export type { User }

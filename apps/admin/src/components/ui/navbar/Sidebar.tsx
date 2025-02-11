@@ -31,10 +31,10 @@ export function LeftSidebar() {
   const path = usePathname()
 
   return (
-    <div className='md:w-60 max-md:hidden pt-8 w-full bg-background overflow-x-hidden h-full flex-col border-r bg-background-primary border-border'>
+    <div className='md:w-72 max-md:hidden pt-8 w-full bg-background overflow-x-hidden h-full flex-col border-r bg-background-primary border-border'>
       <div className='flex flex-col h-full w-full '>
         <div className='flex flex-col flex-1 justify-between'>
-          <div className='divide-y'>
+          <div className='divide-y space-y-4'>
             {leftSideElements.map((item) => (
               <NavItem
                 key={item.name}

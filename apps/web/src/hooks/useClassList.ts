@@ -22,7 +22,7 @@ export function useClassList(id: string, subId?: string) {
         const subjectData = await selectData<SubjectType>({
           supabase,
           row: 'title, syllabus',
-          table: subId ? 'subject_subcategories' : 'subject_categories',
+          table: subId ? 'subject_subcategories' : 'subjects',
           column: 'id',
           id: subId ? subId : id
         })

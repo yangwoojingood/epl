@@ -1,2 +1,2 @@
 export * from './classTable'
-export * from './classForm'
+export * from './classAddForm'

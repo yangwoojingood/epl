@@ -1,54 +1,23 @@
-'use client'
+import { ClassList } from '@/components/ui/class/classList'
+import { SubClassList } from '@/components/ui/subject/subSubjectList'
 
-import { useParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
-
-import { createClient } from '@packages/supabase/utils/client'
-
-interface Class {
-  id: string
-  name: string
-  title: string
-  url: string
-  order_num: number
+interface Props {
+  params: Promise<{ id: string[] }>
 }
-export default function ClassListPage() {
-  const params = useParams()
-  const { id } = params
-  const [classes, setClasses] = useState<Class[]>([])
-  useEffect(() => {
-    const fetchClasses = async () => {
-      const supabase = await createClient()
-
-      if (id?.[0] === 'sub') {
-        const { data, error } = await supabase
-          .from('classes')
-          .select('*')
-          .eq('category_id', id?.[id.length - 1] || '')
-        if (error) {
-          console.error('Error fetching classes:', error)
-        }
-        console.log('data', data)
-        setClasses(data || [])
-      } else {
-        const { data, error } = await supabase
-          .from('classes')
-          .select('*')
-          .eq('subject_id', id?.[id.length - 1] || '')
-        if (error) {
-          console.error('Error fetching classes:', error)
-        }
-        setClasses(data || [])
-      }
-    }
-    fetchClasses()
-  }, [id])
+export default async function ClassListPage({ params }: Props) {
+  const { id } = await params
+  console.log('id', id)
   return (
-    <div>
-      ClassListPage {id}
-      {classes.map((v) => (
-        <div key={v.id}>{v.title}</div>
-      ))}
+    <div className='max-w-5xl mx-auto w-full px-2 md:px-4'>
+      <div className='justify-between items-center mt-10'>
+        <h1 className='text-2xl font-bold'>과목 관리</h1>
+      </div>
+
+      {id?.[0] === 'sub' ? (
+        <SubClassList id={id?.[1] || ''} />
+      ) : (
+        <ClassList id={id[0] || ''} isSub={id[1] === 'sub'} />
+      )}
     </div>
   )
 }

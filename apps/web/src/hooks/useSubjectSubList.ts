@@ -20,7 +20,7 @@ export function useSubjectSubList(id: string) {
         const subjectData = await selectData<SubjectType>({
           supabase,
           row: 'title, syllabus',
-          table: 'subject_categories',
+          table: 'subjects',
           column: 'id',
           id
         })

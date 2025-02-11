@@ -13,7 +13,8 @@ export function useSubjectForm() {
     image: null,
     class: [''],
     theme: [''],
-    syllabus: ''
+    syllabus: '',
+    isTwoDepth: false
   })
 
   const [isSubmitLoading, setIsSubmitLoading] = useState(false)

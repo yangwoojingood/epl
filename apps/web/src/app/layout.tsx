@@ -10,7 +10,7 @@ import { cafe24ssurround } from './fonts'
 export const metadata: Metadata = {
   title: '코끼리가그랬어 놀봄교실',
   icons: {
-    icon: '/favicon.svg'
+    icon: 'favicon.svg'
   }
 }
 

@@ -6,7 +6,7 @@ const uploadImage = async (
 ): Promise<string> => {
   const { data, error } = await supabase.storage
     .from('programs')
-    .upload(`thumbnail/${image.name}`, image)
+    .upload(`thumbnail/${image.name + Date.now()}`, image)
   if (error) {
     throw error
   }

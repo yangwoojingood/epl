@@ -1,4 +1,13 @@
+import { Metadata } from 'next'
+
 import { NavigationBar } from '@components/ui'
+
+export const metadata: Metadata = {
+  title: '코끼리가그랬어 놀봄교실',
+  icons: {
+    icon: '/favicon.svg'
+  }
+}
 
 export default function RootLayout({
   children

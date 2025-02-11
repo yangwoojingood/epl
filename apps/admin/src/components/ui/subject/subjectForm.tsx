@@ -23,38 +23,6 @@ export function SubjectForm() {
     isSubmitLoading
   } = useSubjectForm()
 
-  const renderArrayInputs = (
-    field: 'class' | 'theme',
-    title: string,
-    placeholder: string
-  ) => (
-    <div className='space-y-2'>
-      <div className='flex items-center gap-2'>
-        <Label className='text-lg'>{title}</Label>
-        <Badge variant='outline'>{formData[field].length}개</Badge>
-      </div>
-      <div className='space-y-4 p-4 bg-gray-50 rounded-lg'>
-        {formData[field].map((item, index) => (
-          <Input
-            key={index}
-            placeholder={`${placeholder} ${index + 1}`}
-            value={item}
-            onChange={(e) => handleArrayChange(field, e.target.value, index)}
-            className='h-12 bg-white'
-          />
-        ))}
-        <Button
-          type='button'
-          variant='outline'
-          onClick={() => handleArrayAdd(field)}
-          className='w-full h-12'
-        >
-          + {placeholder} 추가
-        </Button>
-      </div>
-    </div>
-  )
-
   return (
     <div className='p-8'>
       <Card className='max-w-4xl mx-auto'>
@@ -119,12 +87,8 @@ export function SubjectForm() {
             </div>
             <div className='space-y-2'>
               <div className='flex items-center gap-2'>
-                <Label className='text-lg'>수업 프로그램</Label>{' '}
+                <Label className='text-lg'>class</Label>{' '}
                 <Badge variant='outline'>{formData.class.length}개</Badge>
-                <p className='text-xs text-gray-500'>
-                  * 클래스를 넣어야할 것 같은데, iframe은 어떻게 넣을 것인지
-                  논의 필요.
-                </p>
               </div>
               <div className='space-y-4 p-4 bg-gray-50 rounded-lg'>
                 {formData.class.map((item, index) => (

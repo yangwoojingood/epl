@@ -39,7 +39,7 @@ function useSubjects() {
         setIsLoading(true)
         const data = await selectDataFromTable<SubjectType[]>(
           supabase,
-          'subject_categories'
+          'subjects'
         )
         if (data) {
           const subjectsWithImages: SubjectType[] = await Promise.all(

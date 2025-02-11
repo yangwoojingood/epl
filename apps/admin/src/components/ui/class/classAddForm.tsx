@@ -1,0 +1,132 @@
+'use client'
+
+import { useState } from 'react'
+
+import { insertDataToTable } from '@packages/supabase/database/insert'
+import { createClient } from '@packages/supabase/utils/client'
+import { Button } from '@packages/ui/components/button'
+import { Card, CardContent } from '@packages/ui/components/card'
+import { Input } from '@packages/ui/components/input'
+import { Label } from '@packages/ui/components/label'
+import { Textarea } from '@packages/ui/components/textarea'
+
+interface ClassAddFormProps {
+  id: string
+  handleClose: () => void
+  isSub: boolean
+}
+
+export function ClassAddForm({ id, isSub, handleClose }: ClassAddFormProps) {
+  const [formData, setFormData] = useState({
+    title: '',
+    url: '',
+    order_num: 0
+  })
+  const [isSubmitLoading, setIsSubmitLoading] = useState(false)
+
+  const handleFormChange = (key: string, value: string | number) => {
+    setFormData((prev) => ({
+      ...prev,
+      [key]: value
+    }))
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSubmitLoading(true)
+
+    try {
+      const supabase = createClient()
+      if (isSub) {
+        await insertDataToTable(supabase, 'classes', {
+          title: formData.title,
+          url: formData.url,
+          order_num: formData.order_num,
+          category_id: id
+        })
+      } else {
+        await insertDataToTable(supabase, 'classes', {
+          title: formData.title,
+          url: formData.url,
+          order_num: formData.order_num,
+          subject_id: id
+        })
+      }
+      handleClose()
+    } catch (error) {
+      console.error('Error:', error)
+    } finally {
+      setIsSubmitLoading(false)
+    }
+  }
+
+  return (
+    <div className='w-full h-full p-5'>
+      <form
+        onSubmit={handleSubmit}
+        className='justify-between h-full flex flex-col'
+      >
+        <div className='flex-1 space-y-4 md:max-h-[41.625rem] overflow-y-auto'>
+          <div className='space-y-2'>
+            <Label htmlFor='title' className=''>
+              제목
+            </Label>
+            <Input
+              id='title'
+              placeholder='제목을 입력하세요'
+              value={formData.title}
+              onChange={(e) => handleFormChange('title', e.target.value)}
+              className='h-12'
+            />
+          </div>
+
+          <div className='space-y-2'>
+            <Label htmlFor='url' className=''>
+              URL
+            </Label>
+            <Textarea
+              id='url'
+              placeholder='URL을 입력하세요'
+              value={formData.url}
+              onChange={(e) => handleFormChange('url', e.target.value)}
+              className='min-h-[100px] resize-none'
+            />
+          </div>
+
+          <div className='space-y-2'>
+            <Label htmlFor='order_num' className=''>
+              순서
+            </Label>
+            <Input
+              id='order_num'
+              type='number'
+              placeholder='순서를 입력하세요'
+              value={formData.order_num}
+              onChange={(e) =>
+                handleFormChange('order_num', parseInt(e.target.value) || 0)
+              }
+              className='h-12'
+            />
+          </div>
+        </div>
+        <div className='flex gap-2 pb-10'>
+          <Button
+            type='button'
+            variant='outline'
+            onClick={handleClose}
+            className='flex-1 h-12'
+          >
+            취소
+          </Button>
+          <Button
+            type='submit'
+            className='flex-1 h-12'
+            disabled={isSubmitLoading}
+          >
+            {isSubmitLoading ? '저장 중...' : '저장'}
+          </Button>
+        </div>
+      </form>
+    </div>
+  )
+}
