@@ -20,6 +20,7 @@ interface SubjectType {
 }
 interface SubjectSubType extends SubjectType {
   subject_id: string
+  order_num: number
 }
 
 export type { GradeCategoriesType, SubjectType, SubjectSubType }

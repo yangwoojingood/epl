@@ -1,4 +1,3 @@
-import { ProgramNavigationBar } from '@/components'
 import { ClassLists } from '@/components/ui/classes/ClassList'
 import { Metadata } from 'next'
 

@@ -1,12 +1,12 @@
 'use client'
 
 import { useSubjectSubList } from '@/hooks/useSubjectSubList'
-import { SubjectSubType, SubjectType } from '@/types'
+import { SubjectSubType } from '@/types'
 import Image from 'next/image'
 import Link from 'next/link'
 
 export function SubClassLists({ id }: { id: string }) {
-  const { subjectData, subSubjectData, isLoading } = useSubjectSubList(id)
+  const { subjectData, subSubjectData } = useSubjectSubList(id)
 
   return (
     <div className='h-[calc(100vh-(var(--navbar-height)))] bg-paleblue'>
@@ -21,7 +21,7 @@ export function SubClassLists({ id }: { id: string }) {
         <div className='font-cafe24'>{subjectData?.title}</div>
       </div>
       <div className='bg-white rounded-3xl px-10 overflow-y-auto h-[calc(100vh-2*(var(--navbar-height)))]'>
-        <div className='flex flex-wrap gap-10 pt-5 w-full'>
+        <div className='flex flex-wrap gap-10 max-w-6xl mx-auto px-4 pt-5 w-full'>
           {subSubjectData?.map(
             (subSubjectItem: SubjectSubType, index: number) => (
               <Link
@@ -30,9 +30,9 @@ export function SubClassLists({ id }: { id: string }) {
                 className='w-80 aspect-square flex flex-col'
               >
                 <p className='text-2xl font-bold h-10'>
-                  {subSubjectItem.title}
+                  {subSubjectItem.order_num}. {subSubjectItem.title}
                 </p>
-                <div className='flex-1 relative aspect-square'>
+                <div className='flex-1 relative'>
                   <Image
                     src={subSubjectItem.imageUrl || '/'}
                     alt={subSubjectItem.title}

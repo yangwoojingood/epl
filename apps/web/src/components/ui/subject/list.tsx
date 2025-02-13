@@ -66,7 +66,7 @@ function SubjectList({
                   />
                 </div>
                 <div
-                  className={`${buttonColors[index % buttonColors.length]} text-xl font-cafe24 w-full text-white text-center py-2 md:h-16`}
+                  className={`${buttonColors[index % buttonColors.length]} text-xl flex items-center justify-center font-cafe24 w-full text-white text-center py-2 md:h-16`}
                 >
                   {item.title}
                 </div>

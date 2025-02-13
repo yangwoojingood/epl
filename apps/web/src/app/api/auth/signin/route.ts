@@ -22,18 +22,11 @@ export async function POST(request: NextRequest): Promise<
     }
 
     const supabase = await createClient()
+
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password
     })
-
-    const userRole = await supabase
-      .from('User')
-      .select('role')
-      .eq('email', email)
-      .single()
-
-    console.log('userRole\n\n\n\n', userRole)
 
     if (error) {
       console.error('Signin error:', error)
@@ -43,11 +36,6 @@ export async function POST(request: NextRequest): Promise<
       )
     }
 
-    if (userRole.data?.role !== 'admin') {
-      return NextResponse.json({ error: '어드민이 아닙니다.' }, { status: 402 })
-    }
-
-    console.log('a', data)
     return NextResponse.json({
       message: '로그인이 완료되었습니다.',
       session: data.session,

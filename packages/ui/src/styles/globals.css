@@ -88,6 +88,16 @@
     /* You can add any specific styles for larger screens here if needed */
   }
 }
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
 
 .swiper-pagination-bullet-active {
   color: #fff;

@@ -15,7 +15,7 @@ const pretendard = localFont({
   ],
   variable: '--font-pretendard'
 })
-const metadata: Metadata = {
+export const metadata: Metadata = {
   title: 'Admin',
   description: 'Admin'
 }

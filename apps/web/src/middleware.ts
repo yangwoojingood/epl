@@ -1,87 +1,72 @@
-// middleware.ts
+import { createServerClient } from '@supabase/ssr'
 import { type NextRequest, NextResponse } from 'next/server'
 
-import { createClient } from '@packages/supabase/utils/server'
+// 공개 경로 상수 정의
+const PUBLIC_PATHS = ['/', '/auth', '/programs', '/api/auth']
 
 export async function middleware(request: NextRequest) {
-  let response = NextResponse.next({
-    request: {
-      headers: request.headers
-    }
+  if (PUBLIC_PATHS.some((path) => request.nextUrl.pathname.startsWith(path))) {
+    return NextResponse.next({
+      request: { headers: request.headers }
+    })
+  }
+  let supabaseResponse = NextResponse.next({
+    request
   })
-
-  const supabase = await createClient()
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll()
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value, options }) =>
+            request.cookies.set(name, value)
+          )
+          supabaseResponse = NextResponse.next({
+            request
+          })
+          cookiesToSet.forEach(({ name, value, options }) =>
+            supabaseResponse.cookies.set(name, value, options)
+          )
+        }
+      }
+    }
+  )
   const {
     data: { user }
   } = await supabase.auth.getUser()
-  const userRole = await supabase
-    .from('User')
-    .select('role')
-    .eq('email', user?.email)
-    .single()
 
-  console.log('userRole', userRole)
-
-  // 1. 로그인 체크
-  console.log('request.nextUrl.pathname', request.nextUrl.pathname)
-
-  if (request.nextUrl.pathname.startsWith('/api/auth')) {
-    return response
+  // 비로그인 사용자 처리
+  if (!user) {
+    return NextResponse.redirect(new URL('/', request.url))
   }
 
-  if (
-    !user &&
-    request.nextUrl.pathname !== '/' &&
-    !request.nextUrl.pathname.startsWith('/auth') &&
-    !request.nextUrl.pathname.startsWith('/programs')
-  ) {
-    console.log('미들웨어 실행2')
-    const redirectUrl = new URL('/', request.url)
-
-    return NextResponse.redirect(redirectUrl)
+  // 로그인/회원가입 페이지 접근 방지
+  if (['/login', '/signup'].includes(request.nextUrl.pathname)) {
+    return NextResponse.redirect(new URL('/', request.url))
   }
 
-  // 2. 이미 로그인한 사용자의 로그인/회원가입 페이지 접근 방지
-  if (
-    user &&
-    (request.nextUrl.pathname === '/login' ||
-      request.nextUrl.pathname === '/signup')
-  ) {
-    const redirectUrl = new URL('/', request.url)
-    return NextResponse.redirect(redirectUrl)
-  }
-
-  if (user) {
-    // User 테이블에서 permissions 가져오기
-    const { data: userData } = await supabase
+  // classes 경로 권한 체크
+  if (request.nextUrl.pathname.startsWith('/classes')) {
+    const requiredPermission = request.nextUrl.pathname.split('/')[2]
+    const { data } = await supabase
       .from('User')
-      .select('permissions')
+      .select('id')
       .eq('email', user.email)
+      .contains('permissions', [requiredPermission])
       .single()
 
-    console.log('userData', userData)
-
-    const userPermissions = userData?.permissions || []
-
-    // 현재 경로에 필요한 권한 확인
-    //classes/[permissions]/~~ 야
-    if (request.nextUrl.pathname.startsWith('/classes')) {
-      console.log(request.nextUrl.pathname.split('/'))
-      const requiredPermission = request.nextUrl.pathname.split('/')[2]
-      if (requiredPermission && !userPermissions.includes(requiredPermission)) {
-        const redirectUrl = new URL('/', request.url)
-
-        return NextResponse.redirect(redirectUrl)
-      }
-      // 권한이 필요한 경로인데 해당 권한이 없는 경우
+    if (!data) {
+      const redirectUrl = new URL('/', request.url)
+      redirectUrl.searchParams.set('status', '403')
+      return NextResponse.redirect(redirectUrl)
     }
   }
 
-  return response
-}
-
-export const config = {
-  matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'
-  ]
+  return NextResponse.next({
+    request: { headers: request.headers }
+  })
 }

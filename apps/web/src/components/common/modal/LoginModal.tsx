@@ -34,8 +34,6 @@ function LoginModal({ isOpen, handleClose = () => {} }: LoginModalProps) {
       // 학교 로그인 로직 필요
     } else {
       try {
-        window.history.pushState({}, '', '/auth')
-
         const response = await fetch('/api/auth/signin', {
           method: 'POST',
           headers: {
@@ -46,6 +44,7 @@ function LoginModal({ isOpen, handleClose = () => {} }: LoginModalProps) {
         console.log('response', response)
         if (response.ok) {
           toast.info('로그인이 완료되었습니다.')
+
           // window.location.href = new URL('/', window.location.origin).toString()
           router.push('/')
           checkAuth()

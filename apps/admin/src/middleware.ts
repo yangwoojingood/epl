@@ -30,9 +30,7 @@ export async function middleware(request: NextRequest) {
     .eq('email', user?.email)
     .single()
 
-  // 1. 로그인 체크
-  console.log('request.nextUrl.pathname', request.nextUrl.pathname)
-  console.log('userRole', userRole)
+  console.log('\n\n\n', request.nextUrl.pathname)
   // auth api 는 로그인 상태 상관없이 접근 가능
   if (request.nextUrl.pathname.startsWith('/api/auth')) {
     return response

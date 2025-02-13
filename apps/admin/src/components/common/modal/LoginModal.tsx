@@ -31,7 +31,6 @@ function LoginForm() {
       if (response.ok) {
         toast.success('로그인 성공')
         window.location.href = '/main'
-        return
       }
 
       // 기타 에러 처리

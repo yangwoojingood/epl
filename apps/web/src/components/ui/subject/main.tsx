@@ -18,8 +18,6 @@ function SubjectMain({ filter }: { filter: string }) {
     isLoading
   } = useSubjects()
 
-  console.log(filter)
-
   return useMemo(
     () => (
       <>

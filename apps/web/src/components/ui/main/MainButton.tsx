@@ -5,10 +5,12 @@ import { MainButtonType } from '@types'
 
 interface MainButtonProps {
   item: MainButtonType
+  idx: number
 }
 
-const MainButton = ({ item }: MainButtonProps) => (
+const MainButton = ({ item, idx }: MainButtonProps) => (
   <Link
+    style={{ animation: `slideUp ${0.15 * idx}s ease-in-out` }}
     className={`relative w-full flex flex-col h-full rounded-xl p-3 md:p-4 hover:ring-2 ${item.ringColor} ${item.className} ${item.bgColor}`}
     href={item.href}
   >

@@ -37,7 +37,7 @@ export function UserPermissionsView({
   onPermissionChange
 }: UserPermissionsViewProps) {
   return (
-    <div className='max-w-4xl mx-auto p-6 space-y-6 overflow-y-auto max-h-[80vh]'>
+    <div className='max-w-4xl mx-auto p-6 space-y-6 overflow-y-auto max-h-[]'>
       {/* User Info Card */}
       <Card>
         <CardHeader className='pb-4'>

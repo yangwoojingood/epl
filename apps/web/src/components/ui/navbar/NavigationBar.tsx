@@ -1,10 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { LoginButton } from '@components/ui'
-
 import { AuthButton } from './AuthBtn'
-import { NavDropDownMenu } from './NavDropDownMenu'
 
 function NavigationBar() {
   // const session = await getServerSession();

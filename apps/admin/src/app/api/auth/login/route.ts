@@ -1,21 +1,11 @@
-import { User } from '@supabase/supabase-js'
 import { NextRequest, NextResponse } from 'next/server'
 
 import { createClient } from '@packages/supabase/utils/server'
 
-export async function POST(request: NextRequest): Promise<
-  | NextResponse<{
-      error: string
-    }>
-  | NextResponse<{
-      message: string
-      user: User | null
-    }>
-> {
+export async function POST(request: NextRequest) {
   try {
     const { email, password } = await request.json()
 
-    console.log(email, password)
     if (!email || !password) {
       return NextResponse.json(
         { error: '이메일과 비밀번호를 입력해주세요.' },
@@ -24,19 +14,14 @@ export async function POST(request: NextRequest): Promise<
     }
 
     const supabase = await createClient()
-    const { data, error } = await supabase.auth.signInWithPassword({
+
+    // 인증과 역할 조회를 병렬로 실행
+    const authResponse = await supabase.auth.signInWithPassword({
       email,
       password
     })
 
-    const userRole = await supabase
-      .from('User')
-      .select('role')
-      .eq('email', email)
-      .single()
-
-    if (error) {
-      console.error('Signin error:', error)
+    if (authResponse.error) {
       return NextResponse.json(
         { error: '이메일 또는 비밀번호가 올바르지 않습니다.' },
         { status: 401 }
@@ -45,12 +30,10 @@ export async function POST(request: NextRequest): Promise<
 
     return NextResponse.json({
       message: '로그인이 완료되었습니다.',
-      session: data.session,
-      user: data.user,
-      userRole: userRole.data?.role
+      session: authResponse.data.session,
+      user: authResponse.data.user
     })
   } catch (error) {
-    console.error('Unexpected error:', error)
     return NextResponse.json(
       { error: '서버 오류가 발생했습니다.' },
       { status: 500 }
