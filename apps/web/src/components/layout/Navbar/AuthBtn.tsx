@@ -3,7 +3,7 @@
 import { useAuthStore } from '@/stores'
 import Image from 'next/image'
 
-import { LoginButton } from '../auth'
+import { LoginButton } from '../../ui/auth'
 import { NavDropDownMenu } from './NavDropDownMenu'
 
 export function AuthButton() {

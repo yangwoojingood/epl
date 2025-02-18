@@ -1,6 +1,7 @@
 'use client'
 
 import { LogInIcon } from 'lucide-react'
+import Link from 'next/link'
 import { useState } from 'react'
 
 import { LoginModal } from '@components/common'
@@ -10,13 +11,13 @@ export function LoginButton() {
 
   return (
     <div>
-      <button
+      <Link
+        href='/auth'
         className='text-gray-600 flex items-center gap-2 hover:text-gray-600 cursor-pointer rounded-md text-base'
-        onClick={() => setIsLoginModalOpen(true)}
       >
         <LogInIcon className='w-4 h-4' />
         로그인
-      </button>
+      </Link>
       <LoginModal
         isOpen={isLoginModalOpen}
         handleClose={() => setIsLoginModalOpen(false)}

@@ -46,7 +46,7 @@ function LoginModal({ isOpen, handleClose = () => {} }: LoginModalProps) {
           toast.info('로그인이 완료되었습니다.')
 
           // window.location.href = new URL('/', window.location.origin).toString()
-          router.push('/')
+          router.back()
           checkAuth()
         } else {
           toast.error('로그인에 실패했습니다.')

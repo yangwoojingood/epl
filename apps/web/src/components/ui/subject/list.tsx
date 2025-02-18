@@ -46,7 +46,7 @@ function SubjectList({
           </div>
         </div>
       </div>
-      <div className='grid grid-cols-1 flex-1 sm:grid-cols-2 md:grid-cols-3 overflow-y-auto md:pr-10 content-start gap-x-4 w-full h-full'>
+      <div className='grid grid-cols-1 flex-1 md:grid-cols-2 lg:grid-cols-3 overflow-y-auto md:pr-10 content-start gap-x-4 w-full h-full'>
         {filteredSubjects?.map((item, index) => {
           return (
             <div

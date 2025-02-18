@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   title: 'Admin',
   description: 'Admin'
 }
+
 export default function RootLayout({
   children
 }: Readonly<{

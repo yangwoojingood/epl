@@ -1,4 +1,6 @@
-import { ProgramNavigationBar, SubjectMain } from '@/components'
+import { SubjectMain } from '@/components'
+
+import { ProgramNavigationBar } from '@components/layout/Navbar/ProgramNavigationBar'
 
 interface Props {
   params: Promise<{ filter: string }>

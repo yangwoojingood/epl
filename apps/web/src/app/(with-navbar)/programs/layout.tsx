@@ -1,7 +1,5 @@
 import React from 'react'
 
-import { ProgramNavigationBar } from '@components/ui'
-
 interface LayoutProps {
   children: React.ReactNode
 }
