@@ -1,6 +1,4 @@
-// import { supabase } from "@/app/(supabase)/clinet";
 import { CanvaDesign } from '@/components/common/canva/CanvaDesign'
-import { OverlayConfig } from '@/types'
 import { ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
 
@@ -31,7 +29,7 @@ export default async function Page({ params }: Props) {
     <div className='relative min-h-screen'>
       <Link href={`/classes/${classData.subject_id}`}>
         <div className='hover:ring-2 ring-btn-yellow absolute top-10 left-10 w-14 h-14 flex justify-center items-center rounded-xl bg-btn-yellow text-white z-10'>
-          <ChevronLeft size={24} />
+          <ChevronLeft size={38} className='font-bold' />
         </div>
       </Link>
       <CanvaDesign url={data.url} />

@@ -1,6 +1,6 @@
 import { GradeCategoriesType } from '@types'
-
 import { gradeCategories } from '@constants'
+import { ChevronRight } from 'lucide-react'
 
 interface SubjectFilterProps {
   category: GradeCategoriesType
@@ -21,7 +21,7 @@ function SubjectFilter({ category, handleFilterSubject }: SubjectFilterProps) {
             onClick={() => handleFilterSubject(item)}
           >
             <span className='pl-4'>{item}</span>
-            {item === category && <span>{'>'}</span>}
+            {item === category && <ChevronRight size={24} />}
           </button>
         ))}
       </div>

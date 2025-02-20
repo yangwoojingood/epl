@@ -19,8 +19,9 @@ function NavigationBar() {
             />
           </Link>
         </div>
-        <div className='flex flex-1 space-x-4 max-h-full justify-end items-center mx-4'>
-          <Link
+        <div className='flex flex-1 space-x-4 max-h-full justify-end items-center mx-4'>  
+          {// 알림 구현 시까지 주석 처리
+          /* <Link
             href='#'
             className='bg-btn-yellow rounded-full shrink-0 p-2 w-[40px] h-[40px] md:w-[40px] md:h-[40px] flex items-center justify-center'
           >
@@ -31,7 +32,7 @@ function NavigationBar() {
               height={20}
               className='invert obejct-contain'
             />
-          </Link>
+          </Link> */}
           <AuthButton />
         </div>
       </nav>

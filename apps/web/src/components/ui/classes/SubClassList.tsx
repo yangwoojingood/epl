@@ -4,6 +4,7 @@ import { useSubjectSubList } from '@/hooks/useSubjectSubList'
 import { SubjectSubType } from '@/types'
 import Image from 'next/image'
 import Link from 'next/link'
+import { ChevronLeft } from 'lucide-react'
 
 export function SubClassLists({ id }: { id: string }) {
   const { subjectData, subSubjectData } = useSubjectSubList(id)
@@ -16,20 +17,20 @@ export function SubClassLists({ id }: { id: string }) {
           replace
           className='text-skyblue font-bold pr-10'
         >
-          &lt;
+          <ChevronLeft size={38} />
         </Link>
         <div className='font-cafe24'>{subjectData?.title}</div>
       </div>
       <div className='bg-white rounded-3xl px-10 overflow-y-auto h-[calc(100vh-2*(var(--navbar-height)))]'>
-        <div className='flex flex-wrap gap-10 max-w-6xl mx-auto px-4 pt-5 w-full'>
+        <div className='flex flex-wrap gap-10 justify-between mx-auto px-4 pt-5 w-full'>
           {subSubjectData?.map(
             (subSubjectItem: SubjectSubType, index: number) => (
               <Link
                 href={`/classes/${id}/${subSubjectItem.id}`}
                 key={index}
-                className='w-80 aspect-square flex flex-col'
+                className='w-[22%] aspect-square flex flex-col'
               >
-                <p className='text-2xl font-bold h-10'>
+                <p className='text-2xl font-cafe24 font-bold h-10'>
                   {subSubjectItem.order_num}. {subSubjectItem.title}
                 </p>
                 <div className='flex-1 relative'>
@@ -42,6 +43,7 @@ export function SubClassLists({ id }: { id: string }) {
               </Link>
             )
           )}
+          
         </div>
       </div>
     </div>

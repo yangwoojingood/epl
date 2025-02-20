@@ -55,7 +55,7 @@ function SubjectList({
             >
               <Link
                 href={`${!item.isTwoDepth ? `/classes/${item.id}` : `/programs/sub/${item.id}`} `}
-                className='w-full'
+                className='w-full shadow-xl'
               >
                 <div className='relative w-full pb-[75%]'>
                   <Image

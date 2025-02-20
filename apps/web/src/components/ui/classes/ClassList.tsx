@@ -3,18 +3,34 @@
 import { useClassList } from '@/hooks/useClassList'
 import { ClassItemType } from '@/types'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation';
+import { ChevronLeft } from 'lucide-react'
 
 function ClassLists({ id, subId }: { id: string; subId?: string }) {
+  const pathname = usePathname()
+  console.log(`pathname: ${pathname}`)
+
+  // Regular expression to match "/classes/<uuid>/<uuid>"
+  const classesRegex = /^\/classes\/([0-9a-fA-F-]+)\/([0-9a-fA-F-]+)$/;
+  const match = pathname.match(classesRegex);
+
+  // If the URL matches, extract the first UUID
+  const destination = match 
+    ? `/programs/sub/${match[1]}` 
+    : '/programs/main/grade';
+
+    console.log(`destination: ${destination}`);
+
   const { subjectData, classData } = useClassList(id, subId)
   return (
     <div className='h-full'>
       <div className='h-navbar-height flex items-center text-3xl px-10'>
         <Link
-          href='/programs/main/grade'
+          href={destination}
           replace
           className='text-skyblue font-bold pr-10'
         >
-          &lt;
+          <ChevronLeft size={38} />
         </Link>
         {subjectData?.syllabus && (
           <Link href={subjectData.syllabus}>파일 다운로드하기</Link>
@@ -33,11 +49,11 @@ function ClassLists({ id, subId }: { id: string; subId?: string }) {
                   {classItem.order_num}. {classItem.title}
                 </div>
                 <div className='text-white flex flex-row gap-10'>
-                  <div className='bg-btn-red py-2 px-10 w-52 rounded-full hover:ring-2 ring-buttonred'>
+                  <div className='bg-btn-red py-2 px-10 w-52 text-center rounded-full font-cafe24 hover:ring-2 ring-buttonred'>
                     학습지 다운
                   </div>
                   <Link href={`/class/${classItem.id}`}>
-                    <div className='bg-skyblue w-52 text-center py-2 px-10 rounded-full hover:ring-2 ring-skyblue'>
+                    <div className='bg-skyblue w-52 text-center py-2 px-10 font-cafe24 rounded-full hover:ring-2 ring-skyblue'>
                       학습하기
                     </div>
                   </Link>
