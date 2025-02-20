@@ -92,10 +92,6 @@ export function UserPermissionsView({
                 </div>
               </div>
             ))}
-
-            <Button variant={'outline'} className='h-full rounded-lg'>
-              <PencilIcon className='w-4 h-4' />
-            </Button>
           </div>
         </CardContent>
       </Card>
