@@ -116,33 +116,28 @@ export function UserListTable() {
       </Table>
       <ModalPortal isOpen={isOpen} handleClose={handleClose}>
         <h1>프로그램 관리</h1>
-        <UserPermissionModal id={selectedUser?.id || ''} />
+        <PermissionModal id={selectedUser?.id || ''} />
       </ModalPortal>
     </div>
   )
 }
 
-export function UserPermissionModal({ id }: { id: string }) {
+export function PermissionModal({ id }: { id: string }) {
   const [userDetail, setUserDetail] = useState<User | null>(null)
-  const [userPermissions, setUserPermissions] = useState<Permission[]>([])
+  const [subjects, setSubjects] = useState<Permission[]>([])
   const fetchUserDetail = async () => {
     try {
-      const supabase = await createClient()
+      const supabase = createClient()
       const data = await selectData<User>({
         supabase,
         table: 'User',
         column: 'id',
         id
       })
-      const { data: userPermissions } = await supabase
+      const { data: fetchedSubjects } = await supabase
         .from('subjects')
         .select('id, title')
-        .in('id', data?.permissions || [])
-      const permissions = userPermissions?.map((permission) => ({
-        id: permission.id,
-        title: permission.title
-      }))
-      setUserPermissions(permissions || [])
+      setSubjects(fetchedSubjects || [])
       setUserDetail(data)
     } catch (error) {
       console.error(error)
@@ -150,26 +145,62 @@ export function UserPermissionModal({ id }: { id: string }) {
   }
 
   async function searchPermission(title: string) {
-    const supabase = await createClient()
+    const supabase = createClient()
     const { data } = await supabase
       .from('subjects')
       .select('id, title')
       .like('title', `%${title}%`)
     return data
   }
+
+  // updatePermission 함수로 supabase 업데이트 및 상태 업데이트 로직 분리
+  async function updatePermission(permissionId: string, checked: boolean) {
+    try {
+      const supabase = createClient()
+      if (!userDetail) return
+
+      const currentPermissions: string[] = userDetail.permissions || []
+      let updatedPermissions: string[]
+
+      if (!checked) {
+        // 체크 해제 시: permissionId 제거
+        updatedPermissions = currentPermissions.filter((id) => id !== permissionId)
+      } else {
+        // 체크 시: 중복 방지 후 추가
+        if (currentPermissions.includes(permissionId)) return
+        updatedPermissions = [...currentPermissions, permissionId]
+      }
+
+      // supabase의 User 테이블 업데이트
+      const { error } = await supabase
+        .from('User')
+        .update({ permissions: updatedPermissions })
+        .eq('id', userDetail.id)
+      
+      if (error) {
+        console.error("Error updating user permissions:", error)
+        return
+      }
+      // supabase 업데이트 성공 시, local state 업데이트
+      fetchUserDetail()
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
   useEffect(() => {
     fetchUserDetail()
   }, [])
-  console.log(userPermissions, userDetail)
+  
   return (
     <div>
       {userDetail && (
         <UserPermissionsView
-          userPermissions={userPermissions}
+          subjects={subjects}
           userDetail={userDetail}
           onPermissionChange={(permissionId, checked) => {
             // 권한 변경 처리 로직
-            console.log(permissionId, checked)
+            updatePermission(permissionId, checked)
           }}
         />
       )}

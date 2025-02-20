@@ -26,13 +26,13 @@ interface UserDetail {
 }
 
 interface UserPermissionsViewProps {
-  userPermissions?: Permission[]
+  subjects?: Permission[]
   userDetail: UserDetail
   onPermissionChange?: (permissionId: string, checked: boolean) => void
 }
 
 export function UserPermissionsView({
-  userPermissions = [],
+  subjects = [],
   userDetail,
   onPermissionChange
 }: UserPermissionsViewProps) {
@@ -63,42 +63,39 @@ export function UserPermissionsView({
       </Card>
 
       {/* Permissions Card */}
-      <Card className='flex flex-col overflow-y-auto'>
+      <Card className='flex flex-col max-h-96 overflow-y-auto'>
         <CardHeader className='pb-4'>
           <CardTitle>권한 관리</CardTitle>
         </CardHeader>
         <CardContent className='flex flex-col'>
           <div className='grid grid-cols-2 md:grid-cols-2 gap-4'>
-            {userPermissions.map((permission) => (
+            {subjects.map((subject) => (
               <div
-                key={permission.id}
+                key={subject.id}
                 className='flex items-start space-x-3 p-3 rounded-lg border'
               >
                 <Checkbox
-                  id={permission.id}
-                  checked={userDetail.permissions.includes(permission.id)}
+                  id={subject.id}
+                  checked={userDetail.permissions.includes(subject.id)}
                   onCheckedChange={(checked) =>
-                    onPermissionChange?.(permission.id, checked as boolean)
+                    onPermissionChange?.(subject.id, checked as boolean)
                   }
                   className='mt-1'
                 />
                 <div className='space-y-1'>
                   <Label
-                    htmlFor={permission.id}
+                    htmlFor={subject.id}
                     className='text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70'
                   >
-                    {permission.title}
+                    {subject.title}
                   </Label>{' '}
                 </div>
               </div>
             ))}
 
-            <Button variant={'outline'}>
+            <Button variant={'outline'} className='h-full rounded-lg'>
               <PencilIcon className='w-4 h-4' />
             </Button>
-            <span className='text-xs text-gray-500'>
-              디자인만 만들어뒀습니다.
-            </span>
           </div>
         </CardContent>
       </Card>
