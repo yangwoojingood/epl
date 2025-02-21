@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { toast } from 'react-toastify'
 
 import { insertDataToTable } from '@packages/supabase/database/insert'
-import { uploadImage } from '@packages/supabase/storage/upload'
+import { uploadFile, uploadImage } from '@packages/supabase/storage/upload'
 import { createClient } from '@packages/supabase/utils/client'
 
 export function useSubjectForm() {
@@ -13,7 +13,7 @@ export function useSubjectForm() {
     image: null,
     class: [''],
     theme: [''],
-    syllabus: '',
+    syllabusFile: null,
     isTwoDepth: false
   })
 
@@ -41,9 +41,9 @@ export function useSubjectForm() {
     }))
   }
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, fileType: 'image' | 'syllabusFile') => {
     if (e.target.files?.[0]) {
-      handleFormChange('image', e.target.files[0])
+      handleFormChange(fileType, e.target.files[0])
     }
   }
 
@@ -58,13 +58,18 @@ export function useSubjectForm() {
         imgSrc = await uploadImage(supabase, formData.image)
       }
 
+      let syllabus = ''
+      if (formData.syllabusFile) {
+        syllabus = await uploadFile(supabase, formData.syllabusFile)
+      }
+
       await insertDataToTable(supabase, 'subjects', {
         title: formData.title,
         imgSrc,
         grade: formData.grade,
         class: formData.class,
         theme: formData.theme,
-        syllabus: formData.syllabus
+        syllabus: syllabus
       })
       toast.success('과목 생성 완료')
     } catch (error) {
@@ -81,7 +86,7 @@ export function useSubjectForm() {
     isSubmitLoading,
     handleArrayChange,
     handleArrayAdd,
-    handleImageChange,
+    handleFileChange,
     handleSubmit
   }
 }

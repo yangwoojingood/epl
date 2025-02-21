@@ -10,7 +10,6 @@ import { Card, CardContent } from '@packages/ui/components/card'
 import { Checkbox } from '@packages/ui/components/checkbox'
 import { Input } from '@packages/ui/components/input'
 import { Label } from '@packages/ui/components/label'
-import { Textarea } from '@packages/ui/components/textarea'
 
 export function SubjectForm() {
   const {
@@ -18,7 +17,7 @@ export function SubjectForm() {
     handleFormChange,
     handleArrayChange,
     handleArrayAdd,
-    handleImageChange,
+    handleFileChange,
     handleSubmit,
     isSubmitLoading
   } = useSubjectForm()
@@ -68,7 +67,7 @@ export function SubjectForm() {
                 <Input
                   type='file'
                   accept='image/*'
-                  onChange={handleImageChange}
+                  onChange={e => handleFileChange(e, "image")}
                   className='hidden'
                   id='image-upload'
                 />
@@ -80,21 +79,21 @@ export function SubjectForm() {
                   <span>
                     {formData.image
                       ? formData.image.name
-                      : '이미지를 선택하거나 드래그하세요'}
+                      : '이미지를 선택하거나 드래그하세요. 파일의 이름은 영어/숫자만 가능합니다.'}
                   </span>
                 </Label>
               </div>
             </div>
             <div className='space-y-2'>
               <div className='flex items-center gap-2'>
-                <Label className='text-lg'>class</Label>{' '}
+                <Label className='text-lg'>수업</Label>{' '}
                 <Badge variant='outline'>{formData.class.length}개</Badge>
               </div>
               <div className='space-y-4 p-4 bg-gray-50 rounded-lg'>
                 {formData.class.map((item, index) => (
                   <Input
                     key={index}
-                    placeholder={`수업 프로그램 ${index + 1}`}
+                    placeholder={`목표 수업 ${index + 1}`}
                     value={item}
                     onChange={(e) =>
                       handleArrayChange('class', e.target.value, index)
@@ -140,16 +139,27 @@ export function SubjectForm() {
               </div>
             </div>
             <div className='space-y-2'>
-              <Label htmlFor='syllabus' className='text-lg'>
-                강의 계획서
-              </Label>
-              <Textarea
-                id='syllabus'
-                placeholder='강의 계획서를 입력하세요'
-                value={formData.syllabus}
-                onChange={(e) => handleFormChange('syllabus', e.target.value)}
-                className='min-h-[200px] resize-none'
-              />
+              <Label className='text-lg'>강의 계획서</Label>
+              <div className='border-2 border-dashed rounded-lg p-8 bg-gray-50'>
+                <Input
+                  type='file'
+                  accept='.hwp,.pdf'
+                  onChange={e => handleFileChange(e, "syllabusFile")}
+                  className='hidden'
+                  id='file-upload'
+                />
+                <Label
+                  htmlFor='file-upload'
+                  className='flex flex-col items-center cursor-pointer'
+                >
+                  <Upload className='w-12 h-12 mb-2 text-gray-400' />
+                  <span>
+                    {formData.syllabusFile
+                      ? formData.syllabusFile.name
+                      : '강의 계획서를 선택하거나 드래그하세요. 파일의 이름은 영어/숫자만 가능합니다.'}
+                  </span>
+                </Label>
+              </div>
             </div>
             <Button type='submit' className='w-full h-12'>
               {isSubmitLoading ? '생성중...' : '완료'}

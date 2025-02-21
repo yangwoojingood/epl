@@ -2,26 +2,34 @@
 
 import { useClassList } from '@/hooks/useClassList'
 import { ClassItemType } from '@/types'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+
+import { createClient } from '@packages/supabase/utils/client'
 
 function ClassLists({ id, subId }: { id: string; subId?: string }) {
   const pathname = usePathname()
   console.log(`pathname: ${pathname}`)
 
   // Regular expression to match "/classes/<uuid>/<uuid>"
-  const classesRegex = /^\/classes\/([0-9a-fA-F-]+)\/([0-9a-fA-F-]+)$/;
-  const match = pathname.match(classesRegex);
+  const classesRegex = /^\/classes\/([0-9a-fA-F-]+)\/([0-9a-fA-F-]+)$/
+  const match = pathname.match(classesRegex)
 
   // If the URL matches, extract the first UUID
-  const destination = match 
-    ? `/programs/sub/${match[1]}` 
-    : '/programs/main/grade';
+  const destination = match
+    ? `/programs/sub/${match[1]}`
+    : '/programs/main/grade'
 
-    console.log(`destination: ${destination}`);
+  console.log(`destination: ${destination}`)
+
+  const supabase = createClient()
 
   const { subjectData, classData } = useClassList(id, subId)
+  const { data: syllabusUrl } = supabase.storage
+    .from('programs')
+    .getPublicUrl(subjectData?.syllabus as string)
+
   return (
     <div className='h-full'>
       <div className='h-navbar-height flex items-center text-3xl px-10'>
@@ -32,10 +40,14 @@ function ClassLists({ id, subId }: { id: string; subId?: string }) {
         >
           <ChevronLeft size={38} />
         </Link>
-        {subjectData?.syllabus && (
-          <Link href={subjectData.syllabus}>파일 다운로드하기</Link>
-        )}
         <div className='font-cafe24'>{subjectData?.title}</div>
+        {subjectData?.syllabus && (
+          <Link href={syllabusUrl.publicUrl} className='h-[45px]'>
+            <div className='bg-btn-green text-white flex items-center text-xl h-full ml-5 text-center py-1 px-5 font-cafe24 rounded-full hover:ring-2 ring-btn-green'>
+              <span>강의 계획서 다운로드</span>
+            </div>
+          </Link>
+        )}
       </div>
       <div className='bg-white rounded-3xl overflow-y-auto h-[calc(100vh-2*(var(--navbar-height)))]'>
         <div className='flex flex-col overflow-y-auto gap-5 pt-5 w-full'>

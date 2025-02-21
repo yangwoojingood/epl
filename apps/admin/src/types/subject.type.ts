@@ -25,7 +25,7 @@ interface FormData {
   image: File | null
   class: string[]
   theme: string[]
-  syllabus: string
+  syllabusFile: File | null
   isTwoDepth: boolean
 }
 
