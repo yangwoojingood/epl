@@ -34,7 +34,7 @@ const nextConfig = {
     domains: ['lmatbzoengsatwlzjzsq.supabase.co']
   },
   output: 'standalone',
-  distDir: 'dist'
+  distDir: '.next'
 }
 
 export default nextConfig
