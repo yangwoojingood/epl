@@ -9,7 +9,8 @@
     "admin:dev": "turbo --filter admin dev",
     "lint": "turbo lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "vercel-prod": "turbo run build --filter=web && turbo run start --filter=web"
+    "web-prod": "turbo run build --filter=web",
+    "admin-prod": "turbo run build --filter=admin"
   },
   "devDependencies": {
     "@packages/eslint-config": "workspace:*",

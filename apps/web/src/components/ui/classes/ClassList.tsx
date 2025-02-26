@@ -10,7 +10,6 @@ import { createClient } from '@packages/supabase/utils/client'
 
 function ClassLists({ id, subId }: { id: string; subId?: string }) {
   const pathname = usePathname()
-  console.log(`pathname: ${pathname}`)
 
   // Regular expression to match "/classes/<uuid>/<uuid>"
   const classesRegex = /^\/classes\/([0-9a-fA-F-]+)\/([0-9a-fA-F-]+)$/
@@ -21,14 +20,17 @@ function ClassLists({ id, subId }: { id: string; subId?: string }) {
     ? `/programs/sub/${match[1]}`
     : '/programs/main/grade'
 
-  console.log(`destination: ${destination}`)
-
   const supabase = createClient()
 
   const { subjectData, classData } = useClassList(id, subId)
   const { data: syllabusUrl } = supabase.storage
     .from('programs')
     .getPublicUrl(subjectData?.syllabus as string)
+
+  const getHandoutPublicUrl = (handout: string) => {
+    return supabase.storage.from('programs').getPublicUrl(handout).data
+      ?.publicUrl
+  }
 
   return (
     <div className='h-full'>
@@ -61,9 +63,13 @@ function ClassLists({ id, subId }: { id: string; subId?: string }) {
                   {classItem.order_num}. {classItem.title}
                 </div>
                 <div className='text-white flex flex-row gap-10'>
-                  <div className='bg-btn-red py-2 px-10 w-52 text-center rounded-full font-cafe24 hover:ring-2 ring-buttonred'>
-                    학습지 다운
-                  </div>
+                  {classItem?.handout && (
+                    <Link href={getHandoutPublicUrl(classItem.handout)}>
+                      <div className='bg-btn-red py-2 px-10 w-52 text-center rounded-full font-cafe24 hover:ring-2 ring-btn-red'>
+                        학습지 다운
+                      </div>
+                    </Link>
+                  )}
                   <Link href={`/class/${classItem.id}`}>
                     <div className='bg-skyblue w-52 text-center py-2 px-10 font-cafe24 rounded-full hover:ring-2 ring-skyblue'>
                       학습하기

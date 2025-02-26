@@ -41,7 +41,10 @@ export function useSubjectForm() {
     }))
   }
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, fileType: 'image' | 'syllabusFile') => {
+  const handleFileChange = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    fileType: 'image' | 'syllabusFile'
+  ) => {
     if (e.target.files?.[0]) {
       handleFormChange(fileType, e.target.files[0])
     }
@@ -60,7 +63,7 @@ export function useSubjectForm() {
 
       let syllabus = ''
       if (formData.syllabusFile) {
-        syllabus = await uploadFile(supabase, formData.syllabusFile)
+        syllabus = await uploadFile(supabase, 'syllabus', formData.syllabusFile)
       }
 
       await insertDataToTable(supabase, 'subjects', {

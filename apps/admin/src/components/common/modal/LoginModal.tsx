@@ -38,7 +38,6 @@ function LoginForm() {
       toast.error(data.error || '로그인 실패')
     } catch (error) {
       toast.error('로그인 중 오류가 발생했습니다.')
-      console.error('로그인 중 에러', error)
     }
   }
 

@@ -2,7 +2,7 @@ import { type CookieOptions, createServerClient } from '@supabase/ssr'
 import { type NextRequest, NextResponse } from 'next/server'
 
 // 공개 경로 상수 정의
-const PUBLIC_PATHS = ['/auth', '/programs', '/api/auth']
+const PUBLIC_PATHS = ['/auth', '/force-logout', '/programs', '/api/auth']
 
 export async function middleware(req: NextRequest) {
   if (
@@ -41,6 +41,16 @@ export async function middleware(req: NextRequest) {
   // 비로그인 사용자 처리
   if (!session) {
     return NextResponse.redirect(new URL('/auth', req.url))
+  }
+
+  const { data } = await supabase
+    .from('user_session')
+    .select('token')
+    .eq('user_id', session.user.id)
+    .single()
+  if (data?.token !== session.refresh_token) {
+    supabase.auth.signOut()
+    return NextResponse.redirect(new URL('/force-logout', req.url))
   }
 
   // classes 경로 권한 체크

@@ -9,7 +9,6 @@ function NavDropDownMenu() {
       method: 'POST'
     })
     const data = await response.json()
-    console.log('data', data)
   }
   return (
     <div className='relative group'>

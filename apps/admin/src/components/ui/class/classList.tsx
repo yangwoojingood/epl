@@ -60,23 +60,25 @@ export function ClassList({ id, isSub }: { id: string; isSub: boolean }) {
       <Table className='whitespace-nowrap mt-4'>
         <TableHeader className='bg-gray-100'>
           <TableRow>
-            <TableHead>id</TableHead>
-            <TableHead className='w-full'>제목</TableHead>
+            {/* <TableHead>id</TableHead> */}
+            <TableHead>제목</TableHead>
             <TableHead className='max-w-60 overflow-hidden text-ellipsis'>
               url
             </TableHead>
             <TableHead>order_num</TableHead>
+            <TableHead>학습지</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {classes.map((v) => (
             <TableRow key={v.id}>
-              <TableCell>{v.id}</TableCell>
+              {/* <TableCell>{v.id}</TableCell> */}
               <TableCell>{v.title}</TableCell>
               <TableCell className='max-w-60 overflow-hidden text-ellipsis'>
                 {v.url}
               </TableCell>
               <TableCell>{v.order_num}</TableCell>
+              <TableCell>{v.handout}</TableCell>
             </TableRow>
           ))}
         </TableBody>

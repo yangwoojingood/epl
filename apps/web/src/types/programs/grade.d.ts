@@ -16,6 +16,7 @@ interface SubjectType {
   class: string[]
   theme: string[]
   syllabus: string | null
+  handout: string | null
   isTwoDepth: boolean
 }
 interface SubjectSubType extends SubjectType {

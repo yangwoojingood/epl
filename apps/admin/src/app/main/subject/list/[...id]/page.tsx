@@ -6,7 +6,6 @@ interface Props {
 }
 export default async function ClassListPage({ params }: Props) {
   const { id } = await params
-  console.log('id', id)
   return (
     <div className='max-w-5xl mx-auto w-full px-2 md:px-4'>
       <div className='justify-between items-center mt-10'>

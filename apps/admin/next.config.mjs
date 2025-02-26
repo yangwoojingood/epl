@@ -18,7 +18,7 @@ const nextConfig = {
     '@packages/typescript-config'
   ],
   output: 'standalone',
-  distDir: 'dist'
+  distDir: '.next'
 }
 
 export default nextConfig

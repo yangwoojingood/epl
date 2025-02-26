@@ -20,7 +20,6 @@ export async function POST(request: NextRequest): Promise<
 
     return NextResponse.json({ message: '로그아웃 완료' })
   } catch (error) {
-    console.error('Unexpected error:', error)
     return NextResponse.json(
       { error: '서버 오류가 발생했습니다.' },
       { status: 500 }

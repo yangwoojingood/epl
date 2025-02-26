@@ -12,8 +12,7 @@ import { createClient } from '@packages/supabase/utils/server'
 // } as const
 
 export async function middleware(request: NextRequest) {
-  console.log('미들웨어 실행1')
-  let response = NextResponse.next({
+  const response = NextResponse.next({
     request: {
       headers: request.headers
     }
@@ -30,7 +29,6 @@ export async function middleware(request: NextRequest) {
     .eq('email', user?.email)
     .single()
 
-  console.log('\n\n\n', request.nextUrl.pathname)
   // auth api 는 로그인 상태 상관없이 접근 가능
   if (request.nextUrl.pathname.startsWith('/api/auth')) {
     return response

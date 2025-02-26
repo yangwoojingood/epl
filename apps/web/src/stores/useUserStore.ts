@@ -15,14 +15,11 @@ export const useAuthStore = create<AuthState>((set) => ({
   setIsAuth: (isAuth) => set({ isAuth }),
   checkAuth: async () => {
     try {
-      console.log('checkAuth 실행')
       const {
         data: { user }
       } = await supabase.auth.getUser()
-      console.log('user:', user)
       set({ isAuth: !!user })
     } catch (error) {
-      console.log('error:', error)
       set({ isAuth: false })
     } finally {
       set({ loading: false })

@@ -11,9 +11,6 @@ export function useClassList(id: string, subId?: string) {
   const [subjectData, setSubjectData] = useState<SubjectType | null>(null)
   const [classData, setClassData] = useState<ClassItemType[]>([])
   const [isLoading, setIsLoading] = useState(true)
-  if (subId) {
-    console.log(subId)
-  }
   useEffect(() => {
     async function fetchData() {
       try {

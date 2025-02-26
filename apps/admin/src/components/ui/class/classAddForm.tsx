@@ -1,8 +1,10 @@
 'use client'
 
+import { Upload } from 'lucide-react'
 import { useState } from 'react'
 
 import { insertDataToTable } from '@packages/supabase/database/insert'
+import { uploadFile } from '@packages/supabase/storage/upload'
 import { createClient } from '@packages/supabase/utils/client'
 import { Button } from '@packages/ui/components/button'
 import { Card, CardContent } from '@packages/ui/components/card'
@@ -16,15 +18,23 @@ interface ClassAddFormProps {
   isSub: boolean
 }
 
+interface FormData {
+  title: string
+  url: string
+  order_num: number
+  handoutFile: File | null
+}
+
 export function ClassAddForm({ id, isSub, handleClose }: ClassAddFormProps) {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<FormData>({
     title: '',
     url: '',
-    order_num: 0
+    order_num: 0,
+    handoutFile: null
   })
   const [isSubmitLoading, setIsSubmitLoading] = useState(false)
 
-  const handleFormChange = (key: string, value: string | number) => {
+  const handleFormChange = (key: string, value: string | number | File) => {
     setFormData((prev) => ({
       ...prev,
       [key]: value
@@ -37,19 +47,25 @@ export function ClassAddForm({ id, isSub, handleClose }: ClassAddFormProps) {
 
     try {
       const supabase = createClient()
+      let handout = ''
+      if (formData.handoutFile) {
+        handout = await uploadFile(supabase, 'handout', formData.handoutFile)
+      }
       if (isSub) {
         await insertDataToTable(supabase, 'classes', {
           title: formData.title,
           url: formData.url,
           order_num: formData.order_num,
-          category_id: id
+          category_id: id,
+          handout: handout
         })
       } else {
         await insertDataToTable(supabase, 'classes', {
           title: formData.title,
           url: formData.url,
           order_num: formData.order_num,
-          subject_id: id
+          subject_id: id,
+          handout: handout
         })
       }
       handleClose()
@@ -60,13 +76,19 @@ export function ClassAddForm({ id, isSub, handleClose }: ClassAddFormProps) {
     }
   }
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files?.[0]) {
+      handleFormChange('handoutFile', e.target.files[0])
+    }
+  }
+
   return (
     <div className='w-full h-full p-5'>
       <form
         onSubmit={handleSubmit}
         className='justify-between h-full flex flex-col'
       >
-        <div className='flex-1 space-y-4 md:max-h-[41.625rem] overflow-y-auto'>
+        <div className='flex-1 space-y-4 md:max-h-[50rem] overflow-y-auto'>
           <div className='space-y-2'>
             <Label htmlFor='title' className=''>
               제목
@@ -107,6 +129,29 @@ export function ClassAddForm({ id, isSub, handleClose }: ClassAddFormProps) {
               }
               className='h-12'
             />
+          </div>
+          <div className='space-y-2'>
+            <Label>수업 자료</Label>
+            <div className='border-2 border-dashed rounded-lg p-8 bg-gray-50'>
+              <Input
+                type='file'
+                accept='.hwp,.pdf'
+                onChange={(e) => handleFileChange(e)}
+                className='hidden'
+                id='file-upload'
+              />
+              <Label
+                htmlFor='file-upload'
+                className='flex flex-col items-center cursor-pointer'
+              >
+                <Upload className='w-12 h-12 mb-2 text-gray-400' />
+                <span>
+                  {formData.handoutFile
+                    ? formData.handoutFile.name
+                    : '파일을 선택하세요. 파일의 이름은 영어/숫자만 가능합니다.'}
+                </span>
+              </Label>
+            </div>
           </div>
         </div>
         <div className='flex gap-2 pb-10'>

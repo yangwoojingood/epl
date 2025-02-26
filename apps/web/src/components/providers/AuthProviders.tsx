@@ -9,7 +9,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const { checkAuth } = useAuthStore()
 
   useEffect(() => {
-    console.log('AuthProvider 실행')
     const {
       data: { subscription }
     } = supabase.auth.onAuthStateChange((event) => {

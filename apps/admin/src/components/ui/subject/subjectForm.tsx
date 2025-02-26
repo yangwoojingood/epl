@@ -67,7 +67,7 @@ export function SubjectForm() {
                 <Input
                   type='file'
                   accept='image/*'
-                  onChange={e => handleFileChange(e, "image")}
+                  onChange={(e) => handleFileChange(e, 'image')}
                   className='hidden'
                   id='image-upload'
                 />
@@ -144,7 +144,7 @@ export function SubjectForm() {
                 <Input
                   type='file'
                   accept='.hwp,.pdf'
-                  onChange={e => handleFileChange(e, "syllabusFile")}
+                  onChange={(e) => handleFileChange(e, 'syllabusFile')}
                   className='hidden'
                   id='file-upload'
                 />

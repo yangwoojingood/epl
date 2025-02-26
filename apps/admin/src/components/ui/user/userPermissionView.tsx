@@ -76,7 +76,7 @@ export function UserPermissionsView({
               >
                 <Checkbox
                   id={subject.id}
-                  checked={userDetail.permissions.includes(subject.id)}
+                  checked={userDetail.permissions?.includes(subject.id)}
                   onCheckedChange={(checked) =>
                     onPermissionChange?.(subject.id, checked as boolean)
                   }

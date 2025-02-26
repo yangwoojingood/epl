@@ -41,7 +41,6 @@ function LoginModal({ isOpen, handleClose = () => {} }: LoginModalProps) {
           },
           body: JSON.stringify({ email, password })
         })
-        console.log('response', response)
         if (response.ok) {
           toast.info('로그인이 완료되었습니다.')
 

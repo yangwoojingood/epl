@@ -4,6 +4,7 @@ interface Class {
   title: string
   url: string
   order_num: number
+  handout: string | null
 }
 
 interface SubClass {
