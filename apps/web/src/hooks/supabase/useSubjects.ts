@@ -1,5 +1,6 @@
 import { GradeCategoriesType, SubjectType } from '@/types/programs/grade'
 import { filterSubject } from '@/utils'
+import { useAuthStore } from '@stores'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'react-toastify'
 
@@ -8,6 +9,7 @@ import { getImageUrl } from '@packages/supabase/storage/getPublicUrl'
 import { createClient } from '@packages/supabase/utils/client'
 
 function useSubjects() {
+  const { isAuth } = useAuthStore()
   const subjectRef = useRef<SubjectType[]>([])
   const [filteredSubjects, setFilteredSubjects] = useState<SubjectType[]>([])
   const [category, setCategory] = useState<GradeCategoriesType>('전체')
@@ -59,7 +61,7 @@ function useSubjects() {
       }
     }
     fetchSubjects()
-  }, [])
+  }, [isAuth])
 
   return {
     handleSearchSubject,

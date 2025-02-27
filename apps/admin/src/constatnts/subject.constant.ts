@@ -1,4 +1,4 @@
-import { GradeCategoriesType } from '@/types'
+import { ClassCategoriesType, GradeCategoriesType } from '@/types'
 
 const grades: GradeCategoriesType[] = [
   '1학년',
@@ -8,4 +8,7 @@ const grades: GradeCategoriesType[] = [
   '5학년',
   '6학년'
 ]
-export { grades }
+
+const classes: ClassCategoriesType[] = ['늘봄', '방과후']
+
+export { grades, classes }

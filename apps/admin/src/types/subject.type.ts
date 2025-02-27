@@ -7,6 +7,8 @@ type GradeCategoriesType =
   | '5학년'
   | '6학년'
 
+type ClassCategoriesType = '전체' | '늘봄' | '방과후'
+
 interface SubjectType {
   id: string
   title: string
@@ -29,4 +31,4 @@ interface FormData {
   isTwoDepth: boolean
 }
 
-export type { FormData, GradeCategoriesType, SubjectType }
+export type { FormData, GradeCategoriesType, SubjectType, ClassCategoriesType }

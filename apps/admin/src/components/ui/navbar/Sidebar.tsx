@@ -45,17 +45,6 @@ export function LeftSidebar() {
               />
             ))}
           </div>
-          <div>
-            {leftSideBottomElements.map((item) => (
-              <NavItem
-                key={item.name}
-                item={item}
-                isActive={false}
-                onClick={() => handleItemClick(item)}
-                isOpen={false}
-              />
-            ))}
-          </div>
         </div>
       </div>
     </div>

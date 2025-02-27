@@ -48,12 +48,6 @@ export function SubjectTable() {
       handleDeleteSubject(id)
     }
   }
-  const handleOpen = () => {
-    setIsOpen(true)
-  }
-  const handleClose = () => {
-    setIsOpen(false)
-  }
   const handleOpenClass = (subject: SubjectType) => {
     if (subject.isTwoDepth) {
       router.push(`/main/subject/list/sub/${subject.id}`)
@@ -62,8 +56,7 @@ export function SubjectTable() {
     }
   }
   return (
-    <div>
-      {' '}
+    <div className='pb-10'>
       <p className='text-sm mt-4 text-gray-500 font-semibold'>
         전체 과목{' '}
         <span className='text-blue-500'>{filteredSubjects.length}</span>개
@@ -78,39 +71,36 @@ export function SubjectTable() {
             <TableHead>주제</TableHead>
             <TableHead>강의 계획서</TableHead>
             <TableHead>2depth</TableHead>
+            <TableHead>수업 보기</TableHead>
             <TableHead></TableHead>
           </TableRow>
         </TableHeader>
         <TableBody className='overflow-y-auto max-h-[calc(100vh-4rem-2.5rem)] h-full'>
           {filteredSubjects.map((subject, index) => (
-            <TableRow
-              key={subject.id}
-              className='h-12'
-              onClick={() => {
-                handleOpenClass(subject)
-              }}
-            >
+            <TableRow key={subject.id} className='h-12'>
               <TableCell className='truncate'>{index + 1}</TableCell>
               <TableCell>{subject.title || 'null'}</TableCell>
-              <TableCell>{subject.grade.join(', ') || 'null'}</TableCell>
-              <TableCell>{subject.class || 'null'}</TableCell>
-              <TableCell>{subject.theme || 'null'}</TableCell>
-              <TableCell>{subject.syllabus || 'null'}</TableCell>
+              <TableCell>{subject.grade.join(', ') || ''}</TableCell>
+              <TableCell>{subject.class.join(', ') || ''}</TableCell>
+              <TableCell>{subject.theme || ''}</TableCell>
+              <TableCell>{subject.syllabus || ''}</TableCell>
               <TableCell>{subject.isTwoDepth ? 'O' : 'X'}</TableCell>
+              <TableCell>
+                <p
+                  className='text-gray-500 cursor-pointer'
+                  onClick={() => {
+                    handleOpenClass(subject)
+                  }}
+                >
+                  수업 보기
+                </p>
+              </TableCell>
               <TableCell>
                 <DropdownMenu>
                   <DropdownMenuTrigger>
                     <EllipsisIcon className='h-4' />
                   </DropdownMenuTrigger>
                   <DropdownMenuContent className='rounded-lg'>
-                    <DropdownMenuItem className='flex justify-center w-full h-full cursor-pointer'>
-                      <p
-                        className='text-gray-500 cursor-pointer'
-                        onClick={handleOpen}
-                      >
-                        과목 상세보기
-                      </p>
-                    </DropdownMenuItem>
                     <DropdownMenuItem className='flex justify-center w-full h-full cursor-pointer'>
                       <p
                         className='text-red-500'
@@ -128,11 +118,6 @@ export function SubjectTable() {
           ))}
         </TableBody>
       </Table>
-      <ModalPortal isOpen={isOpen} handleClose={handleClose}>
-        <div>
-          <p>과목상세보기</p>
-        </div>
-      </ModalPortal>
     </div>
   )
 }

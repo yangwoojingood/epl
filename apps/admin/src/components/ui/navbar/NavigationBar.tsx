@@ -21,6 +21,7 @@ async function NavigationBar() {
           </Link>
         </div>
         <div className='flex space-x-4 max-h-full justify-end items-center mx-4'>
+          {/* 구현 시까지 주석처리
           <Link
             href='#'
             className='bg-btn-yellow rounded-full shrink-0 p-2 w-[40px] h-[40px] flex items-center justify-center'
@@ -32,7 +33,7 @@ async function NavigationBar() {
               height={24}
               className='invert obejct-contain'
             />
-          </Link>
+          </Link> */}
           <NavDropDownMenu />
 
           <div className='md:hidden'>

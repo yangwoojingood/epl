@@ -82,9 +82,10 @@ export function UserListTable() {
                   className='text-sky-500 cursor-pointer'
                   onClick={() => handleOpen(user)}
                 >
-                  프로그램 관리
+                  권한 관리
                 </p>
               </TableCell>
+              {/* 유저 삭제는 supabase에서
               <TableCell>
                 <DropdownMenu>
                   <DropdownMenuTrigger>
@@ -109,7 +110,7 @@ export function UserListTable() {
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-              </TableCell>
+              </TableCell> */}
             </TableRow>
           ))}
         </TableBody>
@@ -164,7 +165,9 @@ export function PermissionModal({ id }: { id: string }) {
 
       if (!checked) {
         // 체크 해제 시: permissionId 제거
-        updatedPermissions = currentPermissions.filter((id) => id !== permissionId)
+        updatedPermissions = currentPermissions.filter(
+          (id) => id !== permissionId
+        )
       } else {
         // 체크 시: 중복 방지 후 추가
         if (currentPermissions.includes(permissionId)) return
@@ -176,9 +179,9 @@ export function PermissionModal({ id }: { id: string }) {
         .from('User')
         .update({ permissions: updatedPermissions })
         .eq('id', userDetail.id)
-      
+
       if (error) {
-        console.error("Error updating user permissions:", error)
+        console.error('Error updating user permissions:', error)
         return
       }
       // supabase 업데이트 성공 시, local state 업데이트
@@ -191,7 +194,7 @@ export function PermissionModal({ id }: { id: string }) {
   useEffect(() => {
     fetchUserDetail()
   }, [])
-  
+
   return (
     <div>
       {userDetail && (

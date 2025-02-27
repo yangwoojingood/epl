@@ -1,6 +1,6 @@
 'use client'
 
-import { grades } from '@/constatnts/subject.constant'
+import { classes, grades } from '@/constatnts/subject.constant'
 import { useSubjectForm } from '@/hooks/useSubjectForm'
 import { Upload } from 'lucide-react'
 
@@ -86,32 +86,29 @@ export function SubjectForm() {
             </div>
             <div className='space-y-2'>
               <div className='flex items-center gap-2'>
-                <Label className='text-lg'>수업</Label>{' '}
-                <Badge variant='outline'>{formData.class.length}개</Badge>
+                <Label className='text-lg'>타깃 수업</Label>
               </div>
-              <div className='space-y-4 p-4 bg-gray-50 rounded-lg'>
-                {formData.class.map((item, index) => (
-                  <Input
-                    key={index}
-                    placeholder={`목표 수업 ${index + 1}`}
-                    value={item}
-                    onChange={(e) =>
-                      handleArrayChange('class', e.target.value, index)
-                    }
-                    className='h-12 bg-white'
-                  />
+              <div className='flex flex-wrap gap-2 p-4 bg-gray-50 rounded-lg'>
+                {classes.map((classType) => (
+                  <div key={classType} className='flex items-center space-x-2'>
+                    <Checkbox
+                      id={classType}
+                      checked={formData.class.includes(classType)}
+                      onCheckedChange={(checked) =>
+                        handleFormChange(
+                          'class',
+                          checked
+                            ? [...formData.class, classType]
+                            : formData.class.filter((g) => g !== classType)
+                        )
+                      }
+                    />
+                    <Label htmlFor={classType}>{classType}</Label>
+                  </div>
                 ))}
-                <Button
-                  type='button'
-                  variant='outline'
-                  onClick={() => handleArrayAdd('class')}
-                  className='w-full h-12'
-                >
-                  + 수업 프로그램 추가
-                </Button>
               </div>
             </div>{' '}
-            <div className='space-y-2'>
+            {/* <div className='space-y-2'>
               <div className='flex items-center gap-2'>
                 <Label className='text-lg'>주제</Label>
                 <Badge variant='outline'>{formData.theme.length}개</Badge>
@@ -137,7 +134,7 @@ export function SubjectForm() {
                   + 주제 추가
                 </Button>
               </div>
-            </div>
+            </div> */}
             <div className='space-y-2'>
               <Label className='text-lg'>강의 계획서</Label>
               <div className='border-2 border-dashed rounded-lg p-8 bg-gray-50'>

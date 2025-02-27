@@ -1,4 +1,5 @@
 import { FormData } from '@/types'
+import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
 
@@ -7,11 +8,12 @@ import { uploadFile, uploadImage } from '@packages/supabase/storage/upload'
 import { createClient } from '@packages/supabase/utils/client'
 
 export function useSubjectForm() {
+  const router = useRouter()
   const [formData, setFormData] = useState<FormData>({
     title: '',
     grade: [],
     image: null,
-    class: [''],
+    class: [],
     theme: [''],
     syllabusFile: null,
     isTwoDepth: false
@@ -75,6 +77,7 @@ export function useSubjectForm() {
         syllabus: syllabus
       })
       toast.success('과목 생성 완료')
+      router.push('/main/subject/list')
     } catch (error) {
       console.error(error)
       toast.error('과목 생성 실패')

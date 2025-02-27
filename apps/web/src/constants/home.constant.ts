@@ -15,7 +15,7 @@ const MAIN_BUTTONS: MainButtonType[] = [
   {
     id: 'syllabus',
     title: ['수업계획서', '생성'],
-    href: '/#',
+    href: '/no-permission',
     bgColor: 'bg-btn-green',
     ringColor: 'ring-btn-green',
     image: '/assets/images/main_2.png',
@@ -29,7 +29,7 @@ const SIDE_BUTTONS: MainButtonType[] = [
   {
     id: 'handout',
     title: ['학습지', '다운로드'],
-    href: '/#',
+    href: '/no-permission',
     bgColor: 'bg-btn-red',
     ringColor: 'ring-btn-red',
     className: 'text-lg md:text-2xl',
@@ -40,7 +40,7 @@ const SIDE_BUTTONS: MainButtonType[] = [
   {
     id: 'student',
     title: ['학생관리'],
-    href: '/#',
+    href: '/no-permission',
     bgColor: 'bg-btn-yellow',
     className: 'text-lg md:text-2xl',
     ringColor: 'ring-btn-yellow',

@@ -1,12 +1,13 @@
 'use client'
 
 import Image from 'next/image'
-import { useRouter } from 'next/router'
+import { useRouter } from 'next/navigation'
 import { toast } from 'react-toastify'
 
 import { CheckButton, CheckInput } from '@packages/ui/components/check'
 
 function LoginForm() {
+  const router = useRouter()
   const handleLoginSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     try {
       e.preventDefault()
@@ -30,12 +31,8 @@ function LoginForm() {
 
       if (response.ok) {
         toast.success('로그인 성공')
-        window.location.href = '/main'
+        router.push('/main')
       }
-
-      // 기타 에러 처리
-      const data = await response.json()
-      toast.error(data.error || '로그인 실패')
     } catch (error) {
       toast.error('로그인 중 오류가 발생했습니다.')
     }
