@@ -7,6 +7,8 @@ type GradeCategoriesType =
   | '5학년'
   | '6학년'
 
+type ClassCategoriesType = '전체' | '늘봄' | '방과후'
+
 interface SubjectType {
   id: string
   title: string
@@ -24,4 +26,9 @@ interface SubjectSubType extends SubjectType {
   order_num: number
 }
 
-export type { GradeCategoriesType, SubjectType, SubjectSubType }
+export type {
+  GradeCategoriesType,
+  ClassCategoriesType,
+  SubjectType,
+  SubjectSubType
+}

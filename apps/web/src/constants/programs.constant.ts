@@ -1,4 +1,5 @@
 import {
+  ClassCategoriesType,
   ClassItemType,
   GradeCategoriesType,
   ProgramNavigationBarItemType,
@@ -15,12 +16,12 @@ const ProgramNavigationBarList: ProgramNavigationBarItemType[] = [
     label: '수업별',
     value: 'class',
     to: '/programs/main/class'
-  },
-  {
-    label: '주제별',
-    value: 'theme',
-    to: '/programs/main/theme'
   }
+  // {
+  //   label: '주제별',
+  //   value: 'theme',
+  //   to: '/programs/main/theme'
+  // }
 ]
 
 const gradeCategories: GradeCategoriesType[] = [
@@ -33,4 +34,5 @@ const gradeCategories: GradeCategoriesType[] = [
   '6학년'
 ]
 
-export { ProgramNavigationBarList, gradeCategories }
+const classCategories: ClassCategoriesType[] = ['전체', '늘봄', '방과후']
+export { ProgramNavigationBarList, gradeCategories, classCategories }

@@ -1,4 +1,8 @@
-import { GradeCategoriesType, SubjectType } from '@/types/programs/grade'
+import {
+  ClassCategoriesType,
+  GradeCategoriesType,
+  SubjectType
+} from '@/types/programs/grade'
 import { filterSubject } from '@/utils'
 import { useAuthStore } from '@stores'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -12,11 +16,13 @@ function useSubjects() {
   const { isAuth } = useAuthStore()
   const subjectRef = useRef<SubjectType[]>([])
   const [filteredSubjects, setFilteredSubjects] = useState<SubjectType[]>([])
-  const [category, setCategory] = useState<GradeCategoriesType>('전체')
+  const [category, setCategory] = useState<
+    GradeCategoriesType | ClassCategoriesType
+  >('전체')
   const [isLoading, setIsLoading] = useState(true)
 
   const handleFilterSubject = useCallback(
-    (category: GradeCategoriesType) => {
+    (category: GradeCategoriesType | ClassCategoriesType) => {
       setCategory(category)
       const filtered = filterSubject(subjectRef.current, category)
       setFilteredSubjects(filtered)
