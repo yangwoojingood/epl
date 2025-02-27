@@ -1,4 +1,4 @@
-import { deleteSubject } from '@/services/subject.service'
+import { deleteClass } from '@/services/class.service'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { GradeCategoriesType, SubjectType } from '@types'
@@ -8,7 +8,7 @@ import { filterSubject } from '@utils'
 import { selectDataFromTable } from '@packages/supabase/database/select'
 import { createClient } from '@packages/supabase/utils/client'
 
-function useSubjects() {
+function useClass() {
   const subjectRef = useRef<SubjectType[]>([])
   const [filteredSubjects, setFilteredSubjects] = useState<SubjectType[]>([])
   const [category, setCategory] = useState<GradeCategoriesType>('전체')
@@ -32,8 +32,8 @@ function useSubjects() {
     [subjectRef]
   )
 
-  const handleDeleteSubject = async (id: string) => {
-    const data = await deleteSubject(id)
+  const handleDeleteClass = async (id: string) => {
+    const data = await deleteClass(id)
     handleFetchSubjects()
     return data
   }
@@ -59,7 +59,7 @@ function useSubjects() {
   return {
     handleSearchSubject,
     filteredSubjects,
-    handleDeleteSubject,
+    handleDeleteClass,
     category,
     setCategory,
     handleFilterSubject,
@@ -67,4 +67,4 @@ function useSubjects() {
   }
 }
 
-export { useSubjects }
+export { useClass }
