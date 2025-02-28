@@ -1,10 +1,13 @@
 'use client'
 
 import { useAuthStore } from '@/stores'
+import { create } from 'domain'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
+
+import { createClient } from '@packages/supabase/utils/client'
 
 import { CheckButton, CheckInput } from '@components/common'
 
@@ -17,12 +20,10 @@ interface LoginModalProps {
 
 function LoginModal({ isOpen, handleClose = () => {} }: LoginModalProps) {
   const router = useRouter()
-  const [isSchool, setIsSchool] = useState(false)
   const [isSignup, setIsSignup] = useState(false)
-  const handleSchool = (school: boolean) => {
-    setIsSchool(school)
-  }
+  const [isReset, setIsReset] = useState(false)
   const { checkAuth } = useAuthStore()
+  const supabase = createClient()
   const handleLogin = async ({
     email,
     password
@@ -30,30 +31,24 @@ function LoginModal({ isOpen, handleClose = () => {} }: LoginModalProps) {
     email: string
     password: string
   }) => {
-    if (isSchool) {
-      // 학교 로그인 로직 필요
-    } else {
-      try {
-        const response = await fetch('/api/auth/signin', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({ email, password })
-        })
-        if (response.ok) {
-          toast.info('로그인이 완료되었습니다.')
-
-          // window.location.href = new URL('/', window.location.origin).toString()
-          router.back()
-          checkAuth()
-        } else {
-          toast.error('로그인에 실패했습니다.')
-        }
-      } catch (error) {
-        console.error('로그인 오류:', error)
-        toast.error('로그인 오류가 발생했습니다.')
+    try {
+      const response = await fetch('/api/auth/signin', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+      })
+      if (response.ok) {
+        toast.info('로그인이 완료되었습니다.')
+        router.back()
+        checkAuth()
+      } else {
+        toast.error('로그인에 실패했습니다.')
       }
+    } catch (error) {
+      console.error('로그인 오류:', error)
+      toast.error('로그인 오류가 발생했습니다.')
     }
   }
   const handleSignup = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -110,6 +105,58 @@ function LoginModal({ isOpen, handleClose = () => {} }: LoginModalProps) {
       email: e.currentTarget.email.value,
       password: e.currentTarget.password.value
     })
+  }
+
+  const handleResetPassword = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    try {
+      const { data, error } = await supabase.auth.resetPasswordForEmail(
+        e.currentTarget.email.value,
+        { redirectTo: 'http://localhost:3000/auth/resetPassword' }
+      )
+      if (!error) {
+        alert('please check your email')
+      }
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+  if (isReset) {
+    return (
+      <ModalPortal isOpen={isOpen} handleClose={handleLoginModalClose}>
+        <div className='flex flex-col justify-between items-center h-full w-full p-4 text-lg text-deactivate font-bold'>
+          <div className='flex flex-col items-center gap-y-4 mb-2 w-full'>
+            <Image
+              src='/assets/images/logo.png'
+              alt='Logo'
+              width={149}
+              height={82}
+            />
+            <h1 className='text-xl text-black font-bold text-center'>
+              비밀번호 재설정
+            </h1>
+            <form
+              onSubmit={handleResetPassword}
+              className='w-full flex flex-col py-6 gap-2'
+            >
+              <CheckInput
+                required
+                type='email'
+                name='email'
+                placeholder='이메일'
+                size='lg'
+              />
+              <div className='flex flex-col gap-2 w-full'>
+                <CheckButton type='submit' variant='filled' size='lg'>
+                  비밀번호 재설정 메일 발송
+                </CheckButton>
+              </div>
+            </form>
+          </div>
+        </div>
+      </ModalPortal>
+    )
   }
 
   if (isSignup) {
@@ -207,66 +254,34 @@ function LoginModal({ isOpen, handleClose = () => {} }: LoginModalProps) {
             로그인
           </h1>
         </div>
-        <div className='flex w-full text-center cursor-pointer'>
-          <div
-            onClick={() => handleSchool(true)}
-            className={`w-1/2 pb-1 border-b-2 ${isSchool ? 'border-b-skyblue' : 'border-b-bordergrey'}`}
-          >
-            학교용
-          </div>
-          <div
-            onClick={() => handleSchool(false)}
-            className={`w-1/2 pb-1 border-b-2 ${!isSchool ? 'border-b-skyblue' : 'border-b-bordergrey'}`}
-          >
-            개인용
-          </div>
-        </div>
-
         <form
           onSubmit={handleLoginSubmit}
           className='w-full flex flex-col pt-10 gap-2 h-full'
         >
           <div className='space-y-2'>
-            {isSchool ? (
-              <>
-                <CheckInput
-                  type='text'
-                  placeholder='학교 코드 입력'
-                  name='schoolCode'
-                />
-                <select className='w-full border-2 rounded-lg pl-4 font-bold border-bordergrey py-[0.935rem] bg-white flex items-center justify-center'>
-                  <option value=''>아이디</option>
-                </select>
-              </>
-            ) : (
-              <>
-                <CheckInput type='text' placeholder='아이디' name='email' />
-                <CheckInput
-                  type='password'
-                  placeholder='비밀번호'
-                  name='password'
-                />
-              </>
-            )}
+            <>
+              <CheckInput type='text' placeholder='아이디' name='email' />
+              <CheckInput
+                type='password'
+                placeholder='비밀번호'
+                name='password'
+              />
+            </>
           </div>
-          <div className='space-y-4 w-full'>
+          <div className='space-y-2 w-full'>
             <CheckButton type='submit' variant='filled' size='lg'>
               로그인
             </CheckButton>
-            {!isSchool && (
-              <>
-                <CheckButton
-                  onClick={() => setIsSignup(true)}
-                  variant='outlined'
-                  size='lg'
-                >
-                  회원가입
-                </CheckButton>
-                <div className='flex text-base justify-center gap-4 text-deactivate'>
-                  <button>아이디 찾기</button>ㅣ<button>비밀번호 찾기</button>
-                </div>
-              </>
-            )}
+            <CheckButton
+              onClick={() => setIsSignup(true)}
+              variant='outlined'
+              size='lg'
+            >
+              회원가입
+            </CheckButton>
+            <div className='flex text-base justify-center gap-4 text-deactivate'>
+              <button onClick={() => setIsReset(true)}>비밀번호 재설정</button>
+            </div>
           </div>
         </form>
       </div>

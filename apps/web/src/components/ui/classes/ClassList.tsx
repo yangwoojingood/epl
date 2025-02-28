@@ -64,7 +64,11 @@ function ClassLists({ id, subId }: { id: string; subId?: string }) {
                 </div>
                 <div className='text-white flex flex-row gap-10'>
                   {classItem?.handout && (
-                    <Link href={getHandoutPublicUrl(classItem.handout)}>
+                    <Link
+                      href={getHandoutPublicUrl(classItem.handout)}
+                      download={true}
+                      target='_blank'
+                    >
                       <div className='bg-btn-red py-2 px-10 w-52 text-center rounded-full font-cafe24 hover:ring-2 ring-btn-red'>
                         학습지 다운
                       </div>
