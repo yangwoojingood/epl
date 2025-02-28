@@ -1,6 +1,5 @@
 interface Class {
   id: string
-  name: string
   title: string
   url: string
   order_num: number

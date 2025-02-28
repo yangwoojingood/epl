@@ -25,11 +25,28 @@ import {
   TableRow
 } from '@packages/ui/components/table'
 
+import { ClassUpdateForm } from './claaUpdateFrom'
 import { ClassAddForm } from './classAddForm'
+
+interface ClassInitialProps {
+  classId: string
+  title: string
+  url: string
+  order_num: number
+  handout: string
+}
 
 export function ClassList({ id, isSub }: { id: string; isSub: boolean }) {
   const [classes, setClasses] = useState<Class[]>([])
   const { handleDeleteClass } = useClass()
+  const [selectedClass, setSelectedClass] = useState<ClassInitialProps>({
+    classId: '',
+    title: '',
+    url: '',
+    order_num: 0,
+    handout: ''
+  })
+  const [showUpdateForm, setShowUpdateForm] = useState(false)
   useEffect(() => {
     const fetchClasses = async () => {
       const supabase = await createClient()
@@ -59,11 +76,35 @@ export function ClassList({ id, isSub }: { id: string; isSub: boolean }) {
   const handleClose = () => {
     setIsOpen(false)
   }
+  const handleShowUpdate = (classItem: Class) => {
+    const prop = {
+      classId: classItem.id,
+      title: classItem.title,
+      url: classItem.url,
+      order_num: classItem.order_num,
+      handout: classItem.handout as string
+    }
+    setSelectedClass(prop)
+    setShowUpdateForm(true)
+  }
+
+  const handleUpdateClose = () => {
+    setShowUpdateForm(false)
+  }
   return (
     <div>
       <ModalPortal isOpen={isOpen} handleClose={handleClose}>
         <div>Class 추가</div>
         <ClassAddForm id={id} handleClose={handleClose} isSub={isSub} />
+      </ModalPortal>
+      <ModalPortal isOpen={showUpdateForm} handleClose={handleUpdateClose}>
+        <div>Class 추가</div>
+        <ClassUpdateForm
+          parentId={id}
+          handleClose={handleUpdateClose}
+          isSub={isSub}
+          initialData={selectedClass}
+        />
       </ModalPortal>
       <Button
         onClick={handleAddClass}
@@ -83,6 +124,7 @@ export function ClassList({ id, isSub }: { id: string; isSub: boolean }) {
             </TableHead>
             <TableHead>order_num</TableHead>
             <TableHead>학습지</TableHead>
+            <TableHead>상세 보기</TableHead>
             <TableHead></TableHead>
           </TableRow>
         </TableHeader>
@@ -96,6 +138,16 @@ export function ClassList({ id, isSub }: { id: string; isSub: boolean }) {
               </TableCell>
               <TableCell>{v.order_num}</TableCell>
               <TableCell>{v.handout}</TableCell>
+              <TableCell>
+                <p
+                  className='text-gray-500 cursor-pointer'
+                  onClick={() => {
+                    handleShowUpdate(v)
+                  }}
+                >
+                  상세 보기
+                </p>
+              </TableCell>
               <TableCell>
                 <DropdownMenu>
                   <DropdownMenuTrigger>
