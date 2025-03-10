@@ -8,15 +8,16 @@ import {
 
 const ProgramNavigationBarList: ProgramNavigationBarItemType[] = [
   {
-    label: '학년별',
-    value: 'grade',
-    to: '/programs/main/grade'
-  },
-  {
     label: '수업별',
     value: 'class',
     to: '/programs/main/class'
+  },
+  {
+    label: '학년별',
+    value: 'grade',
+    to: '/programs/main/grade'
   }
+
   // {
   //   label: '주제별',
   //   value: 'theme',

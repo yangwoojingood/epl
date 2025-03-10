@@ -4,7 +4,7 @@ const MAIN_BUTTONS: MainButtonType[] = [
   {
     id: 'program',
     title: ['프로그램', '선택'],
-    href: '/programs/main/grade',
+    href: '/programs/main/class',
     bgColor: 'bg-btn-sky',
     ringColor: 'ring-btn-sky',
     image: '/assets/images/main_1.png',
