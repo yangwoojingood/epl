@@ -44,7 +44,11 @@ function ClassLists({ id, subId }: { id: string; subId?: string }) {
         </Link>
         <div className='font-cafe24'>{subjectData?.title}</div>
         {subjectData?.syllabus && (
-          <Link href={syllabusUrl.publicUrl} className='h-[45px]'>
+          <Link
+            href={syllabusUrl.publicUrl}
+            className='h-[45px]'
+            target='_blank'
+          >
             <div className='bg-btn-green text-white flex items-center text-xl h-full ml-5 text-center py-1 px-5 font-cafe24 rounded-full hover:ring-2 ring-btn-green'>
               <span>강의 계획서 다운로드</span>
             </div>
@@ -75,9 +79,11 @@ function ClassLists({ id, subId }: { id: string; subId?: string }) {
                     </Link>
                   )}
                   <Link href={`/class/${classItem.id}`}>
-                    <div className='bg-skyblue w-52 text-center py-2 px-10 font-cafe24 rounded-full hover:ring-2 ring-skyblue'>
-                      학습하기
-                    </div>
+                    {classItem?.url && (
+                      <div className='bg-skyblue w-52 text-center py-2 px-10 font-cafe24 rounded-full hover:ring-2 ring-skyblue'>
+                        학습하기
+                      </div>
+                    )}
                   </Link>
                 </div>
               </div>
