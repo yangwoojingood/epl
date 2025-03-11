@@ -17,6 +17,7 @@ interface ClassUpdateFormProps {
     classId: string
     title: string
     url: string
+    extra_url?: string
     order_num: number
     handout: string // existing file URL
   }
@@ -26,6 +27,7 @@ interface ClassUpdateFormProps {
 interface FormData {
   title: string
   url: string
+  extra_url?: string
   order_num: number
   handoutFile: File | null
 }
@@ -39,6 +41,7 @@ export function ClassUpdateForm({
   const [formData, setFormData] = useState<FormData>({
     title: initialData.title,
     url: initialData.url,
+    extra_url: initialData?.extra_url,
     order_num: initialData.order_num,
     handoutFile: null
   })
@@ -76,6 +79,7 @@ export function ClassUpdateForm({
         .update({
           title: formData.title,
           url: formData.url,
+          extra_url: formData.extra_url,
           order_num: formData.order_num,
           handout: handout,
           ...(isSub ? { category_id: parentId } : { subject_id: parentId })
@@ -106,7 +110,7 @@ export function ClassUpdateForm({
         onSubmit={handleSubmit}
         className='justify-between h-full flex flex-col'
       >
-        <div className='flex-1 space-y-4 md:max-h-[50rem] overflow-y-auto'>
+        <div className='flex-1 pb-4 space-y-4 md:max-h-[50rem] overflow-y-auto'>
           <div className='space-y-2'>
             <Label htmlFor='title'>제목</Label>
             <Input
@@ -125,6 +129,19 @@ export function ClassUpdateForm({
               placeholder='URL을 입력하세요'
               value={formData.url}
               onChange={(e) => handleFormChange('url', e.target.value)}
+              className='min-h-[100px] resize-none'
+            />
+          </div>
+
+          <div className='space-y-2'>
+            <Label htmlFor='extra_url' className=''>
+              EXTRA_URL
+            </Label>
+            <Textarea
+              id='extra_url'
+              placeholder='보충자료 URL을 입력하세요'
+              value={formData.extra_url || ''}
+              onChange={(e) => handleFormChange('extra_url', e.target.value)}
               className='min-h-[100px] resize-none'
             />
           </div>

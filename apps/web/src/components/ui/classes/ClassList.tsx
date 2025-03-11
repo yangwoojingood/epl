@@ -3,6 +3,7 @@
 import { useClassList } from '@/hooks/useClassList'
 import { ClassItemType } from '@/types'
 import { ChevronLeft } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -56,35 +57,64 @@ function ClassLists({ id, subId }: { id: string; subId?: string }) {
         )}
       </div>
       <div className='bg-white rounded-3xl overflow-y-auto h-[calc(100vh-2*(var(--navbar-height)))]'>
-        <div className='flex flex-col overflow-y-auto gap-5 pt-5 w-full'>
+        <div className='flex flex-col gap-5 pt-5 w-full'>
           {classData.length > 0 &&
             classData?.map((classItem: ClassItemType, index: number) => (
               <div
                 key={index}
-                className='w-full border-b-2 px-20 pb-5 flex flex-row items-center justify-between border-paleblue'
+                className='w-full border-b-2 pl-20 pb-5 flex flex-row items-center justify-between border-paleblue'
               >
                 <div className='text-2xl font-bold'>
                   {classItem.order_num}. {classItem.title}
                 </div>
-                <div className='text-white flex flex-row gap-10'>
-                  {classItem?.handout && (
-                    <Link
-                      href={getHandoutPublicUrl(classItem.handout)}
-                      download={true}
-                      target='_blank'
-                    >
-                      <div className='bg-btn-red py-2 px-10 w-52 text-center rounded-full font-cafe24 hover:ring-2 ring-btn-red'>
-                        학습지 다운
-                      </div>
-                    </Link>
-                  )}
-                  <Link href={`/class/${classItem.id}`}>
+                <div className='justify-start min-w-[20%]'>
+                  <div className='text-white flex flex-row gap-3'>
                     {classItem?.url && (
-                      <div className='bg-skyblue w-52 text-center py-2 px-10 font-cafe24 rounded-full hover:ring-2 ring-skyblue'>
-                        학습하기
+                      <Link href={`/class/${classItem.id}`}>
+                        <div className='bg-skyblue h-full text-center py-2 px-10 font-cafe24 rounded-full hover:ring-2 ring-skyblue'>
+                          학습하기
+                        </div>
+                      </Link>
+                    )}
+                    {classItem?.handout && (
+                      <div className='group relative'>
+                        <Link
+                          href={getHandoutPublicUrl(classItem.handout)}
+                          download={true}
+                          target='_blank'
+                        >
+                          <div className='bg-btn-red aspect-square h-full px-2 py-1 flex items-center justify-center text-center rounded-full font-cafe24 hover:ring-2 ring-btn-red'>
+                            <Image
+                              src='/assets/images/material.png'
+                              alt='material'
+                              width={33}
+                              height={42}
+                            />
+                          </div>
+                        </Link>
+                        <div className='absolute top-full w-20 text-center mt-2 z-10 left-1/2 transform -translate-x-1/2 py-1 bg-deactivate text-white text-sm rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none'>
+                          활동지 다운
+                        </div>
                       </div>
                     )}
-                  </Link>
+                    {classItem?.extra_url && (
+                      <div className='group relative'>
+                        <Link href={`/extra/${classItem.id}`}>
+                          <div className='bg-btn-yellow aspect-square h-full flex items-center justify-center text-center rounded-full font-cafe24 hover:ring-2 ring-btn-red'>
+                            <Image
+                              src='/assets/images/extra.png'
+                              alt='extra'
+                              width={42}
+                              height={42}
+                            />
+                          </div>
+                        </Link>
+                        <div className='absolute top-full w-16 text-center mt-2 z-10 left-1/2 transform -translate-x-1/2 py-1 bg-deactivate text-white text-sm rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none'>
+                          보충 자료
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}

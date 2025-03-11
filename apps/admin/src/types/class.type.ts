@@ -2,6 +2,7 @@ interface Class {
   id: string
   title: string
   url: string
+  extra_url?: string
   order_num: number
   handout: string | null
 }

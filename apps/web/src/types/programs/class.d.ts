@@ -4,6 +4,7 @@ interface ClassItemType {
   order_num: number
   thumbnail?: string | null
   url: string
+  extra_url?: string | null
   handout: string | null
   title: string
 }

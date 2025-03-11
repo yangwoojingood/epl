@@ -7,7 +7,6 @@ import { insertDataToTable } from '@packages/supabase/database/insert'
 import { uploadFile } from '@packages/supabase/storage/upload'
 import { createClient } from '@packages/supabase/utils/client'
 import { Button } from '@packages/ui/components/button'
-import { Card, CardContent } from '@packages/ui/components/card'
 import { Input } from '@packages/ui/components/input'
 import { Label } from '@packages/ui/components/label'
 import { Textarea } from '@packages/ui/components/textarea'
@@ -21,6 +20,7 @@ interface ClassAddFormProps {
 interface FormData {
   title: string
   url: string
+  extra_url?: string
   order_num: number
   handoutFile: File | null
 }
@@ -29,6 +29,7 @@ export function ClassAddForm({ id, isSub, handleClose }: ClassAddFormProps) {
   const [formData, setFormData] = useState<FormData>({
     title: '',
     url: '',
+    extra_url: '',
     order_num: 0,
     handoutFile: null
   })
@@ -55,6 +56,7 @@ export function ClassAddForm({ id, isSub, handleClose }: ClassAddFormProps) {
         await insertDataToTable(supabase, 'classes', {
           title: formData.title,
           url: formData.url,
+          extra_url: formData.extra_url,
           order_num: formData.order_num,
           category_id: id,
           handout: handout
@@ -64,6 +66,7 @@ export function ClassAddForm({ id, isSub, handleClose }: ClassAddFormProps) {
           title: formData.title,
           url: formData.url,
           order_num: formData.order_num,
+          extra_url: formData.extra_url,
           subject_id: id,
           handout: handout
         })
@@ -88,7 +91,7 @@ export function ClassAddForm({ id, isSub, handleClose }: ClassAddFormProps) {
         onSubmit={handleSubmit}
         className='justify-between h-full flex flex-col'
       >
-        <div className='flex-1 space-y-4 md:max-h-[50rem] overflow-y-auto'>
+        <div className='flex-1 pb-4 space-y-4 md:max-h-[50rem] overflow-y-auto'>
           <div className='space-y-2'>
             <Label htmlFor='title' className=''>
               제목
@@ -111,6 +114,19 @@ export function ClassAddForm({ id, isSub, handleClose }: ClassAddFormProps) {
               placeholder='URL을 입력하세요'
               value={formData.url}
               onChange={(e) => handleFormChange('url', e.target.value)}
+              className='min-h-[100px] resize-none'
+            />
+          </div>
+
+          <div className='space-y-2'>
+            <Label htmlFor='extra_url' className=''>
+              EXTRA_URL
+            </Label>
+            <Textarea
+              id='extra_url'
+              placeholder='보충자료 URL을 입력하세요'
+              value={formData.extra_url}
+              onChange={(e) => handleFormChange('extra_url', e.target.value)}
               className='min-h-[100px] resize-none'
             />
           </div>

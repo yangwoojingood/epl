@@ -32,6 +32,7 @@ interface ClassInitialProps {
   classId: string
   title: string
   url: string
+  extra_url?: string
   order_num: number
   handout: string
 }
@@ -81,6 +82,7 @@ export function ClassList({ id, isSub }: { id: string; isSub: boolean }) {
       classId: classItem.id,
       title: classItem.title,
       url: classItem.url,
+      extra_url: classItem.extra_url,
       order_num: classItem.order_num,
       handout: classItem.handout as string
     }
